@@ -1,0 +1,14 @@
+{
+  "tool_responses": {
+    "unpaid": "unpaid",
+    "paid": "paid",
+    "none": "none",
+    "tea": "tea",
+    "coffee": "coffee",
+    "cancel": "cancel"
+  },
+  "user_messages": {
+    "start": "Handle the next purchase using the machine's payment and selection signals."
+  },
+  "actuator_acknowledgement": "done"
+}

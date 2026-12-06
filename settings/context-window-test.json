@@ -1,0 +1,13 @@
+{
+  "measured": "2026-11-06",
+  "ollama_version": "0.40.14",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU, 8 GB",
+  "model": "qwen3.5-4b-mbt (same weights and quantisation as qwen3.5-4b-final)",
+  "note": "Memory of the loaded model at different context lengths, from Ollama's /api/ps. The first row's cold start also loaded the weights from disk.",
+  "results": [
+    {"num_ctx": 16384, "size_gb": 3.65, "in_vram_gb": 3.65, "cold_start_seconds": 13.4, "warm_seconds": 2.2},
+    {"num_ctx": 40960, "size_gb": 4.39, "in_vram_gb": 4.39, "cold_start_seconds": 5.7, "warm_seconds": 2.2},
+    {"num_ctx": 65536, "size_gb": 5.22, "in_vram_gb": 5.22, "cold_start_seconds": 5.5, "warm_seconds": 2.2},
+    {"num_ctx": 131072, "size_gb": 8.92, "in_vram_gb": 5.65, "cold_start_seconds": 8.4, "warm_seconds": 2.4}
+  ]
+}

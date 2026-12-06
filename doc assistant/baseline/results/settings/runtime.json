@@ -1,0 +1,22 @@
+{
+  "runtime": "ollama",
+  "version": "0.40.14",
+  "model": "qwen3.5-4b-final",
+  "model_digest": "2138a37d79c149019af2118d47ad4fe5987087fea67bb1303f5d450e26bb0c3c",
+  "parameters": {
+    "presence_penalty": "1.5",
+    "repeat_penalty": "1",
+    "temperature": "1",
+    "top_k": "20",
+    "top_p": "0.95",
+    "min_p": "0",
+    "num_ctx": "65536"
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95
+  },
+  "max_tokens": 32768,
+  "request_timeout_seconds": 900,
+  "master_seed": 20261106
+}

@@ -1,0 +1,112 @@
+{
+  "id": "doc-assistant",
+  "initial": "s0",
+  "states": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9"
+  ],
+  "completion_states": [
+    "s9"
+  ],
+  "transitions": [
+    {
+      "id": "e_request",
+      "source": "s0",
+      "target": "s1",
+      "direction": "input",
+      "label": "request"
+    },
+    {
+      "id": "e_search_a",
+      "source": "s1",
+      "target": "s2",
+      "direction": "output",
+      "label": "search_A"
+    },
+    {
+      "id": "e_a_answer",
+      "source": "s2",
+      "target": "s5",
+      "direction": "input",
+      "label": "document_answer"
+    },
+    {
+      "id": "e_a_no_answer",
+      "source": "s2",
+      "target": "s3",
+      "direction": "input",
+      "label": "document_no_answer"
+    },
+    {
+      "id": "e_a_empty",
+      "source": "s2",
+      "target": "s3",
+      "direction": "input",
+      "label": "no_document"
+    },
+    {
+      "id": "e_search_b",
+      "source": "s3",
+      "target": "s4",
+      "direction": "output",
+      "label": "search_B"
+    },
+    {
+      "id": "e_b_answer",
+      "source": "s4",
+      "target": "s5",
+      "direction": "input",
+      "label": "document_answer"
+    },
+    {
+      "id": "e_b_no_answer",
+      "source": "s4",
+      "target": "s6",
+      "direction": "input",
+      "label": "document_no_answer"
+    },
+    {
+      "id": "e_b_empty",
+      "source": "s4",
+      "target": "s7",
+      "direction": "input",
+      "label": "no_document"
+    },
+    {
+      "id": "e_ask",
+      "source": "s7",
+      "target": "s8",
+      "direction": "output",
+      "label": "ask_specification"
+    },
+    {
+      "id": "e_specification",
+      "source": "s8",
+      "target": "s1",
+      "direction": "input",
+      "label": "specification"
+    },
+    {
+      "id": "e_report_answer",
+      "source": "s5",
+      "target": "s9",
+      "direction": "output",
+      "label": "report_answer"
+    },
+    {
+      "id": "e_report_no_answer",
+      "source": "s6",
+      "target": "s9",
+      "direction": "output",
+      "label": "report_no_answer"
+    }
+  ]
+}

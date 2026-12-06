@@ -1,0 +1,81 @@
+{
+  "ollama": {
+    "base_url": "http://127.0.0.1:11434",
+    "locked_version": "0.40.14"
+  },
+  "model": {
+    "name": "qwen3.5-4b-final",
+    "digest": "2138a37d79c149019af2118d47ad4fe5987087fea67bb1303f5d450e26bb0c3c",
+    "modelfile": "qwen3.5-4b-final.Modelfile"
+  },
+  "runs_per_trace": 50,
+  "baseline_repetitions": 50,
+  "side_experiment_runs": 50,
+  "side_trace": "trace-004",
+  "setups": [
+    {
+      "name": "vending MCP",
+      "folder": "vending MCP",
+      "suite": "test suite/short-002",
+      "enabled": true
+    },
+    {
+      "name": "vending chat",
+      "folder": "vending chat",
+      "suite": "test suite/short-002",
+      "enabled": true,
+      "judge_settings": [
+        "thinking-off",
+        "thinking-on"
+      ]
+    },
+    {
+      "name": "doc assistant",
+      "folder": "doc assistant",
+      "suite": "test suite/short-001",
+      "enabled": true,
+      "judge_settings": [
+        "thinking-off",
+        "thinking-on"
+      ]
+    }
+  ],
+  "plan": [
+    {
+      "setup": "vending MCP",
+      "stage": "main"
+    },
+    {
+      "setup": "vending chat",
+      "stage": "main"
+    },
+    {
+      "setup": "vending chat",
+      "stage": "judge"
+    },
+    {
+      "setup": "vending MCP",
+      "stage": "side"
+    },
+    {
+      "setup": "vending MCP",
+      "stage": "baseline"
+    },
+    {
+      "setup": "vending chat",
+      "stage": "baseline"
+    },
+    {
+      "setup": "doc assistant",
+      "stage": "main"
+    },
+    {
+      "setup": "doc assistant",
+      "stage": "judge"
+    },
+    {
+      "setup": "doc assistant",
+      "stage": "baseline"
+    }
+  ]
+}

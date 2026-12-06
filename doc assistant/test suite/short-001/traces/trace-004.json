@@ -1,0 +1,64 @@
+{
+  "suite_id": "short-001",
+  "trace_id": "trace-004",
+  "target_transition": "e_b_no_answer",
+  "initial": "s0",
+  "completion_state": "s9",
+  "transition_count": 6,
+  "shortest_transition_count": 6,
+  "generator": "a_star(reached_edge(e_b_no_answer)) a_star(reached_vertex(s9))",
+  "steps": [
+    {
+      "id": "e_request",
+      "source": "s0",
+      "target": "s1",
+      "direction": "input",
+      "label": "request"
+    },
+    {
+      "id": "e_search_a",
+      "source": "s1",
+      "target": "s2",
+      "direction": "output",
+      "label": "search_A"
+    },
+    {
+      "id": "e_a_no_answer",
+      "source": "s2",
+      "target": "s3",
+      "direction": "input",
+      "label": "document_no_answer"
+    },
+    {
+      "id": "e_search_b",
+      "source": "s3",
+      "target": "s4",
+      "direction": "output",
+      "label": "search_B"
+    },
+    {
+      "id": "e_b_no_answer",
+      "source": "s4",
+      "target": "s6",
+      "direction": "input",
+      "label": "document_no_answer"
+    },
+    {
+      "id": "e_report_no_answer",
+      "source": "s6",
+      "target": "s9",
+      "direction": "output",
+      "label": "report_no_answer"
+    }
+  ],
+  "graphwalker_command": [
+    ".tools/java/jdk-17.0.20.1+1-jre/bin/java.exe",
+    "-jar",
+    ".tools\\graphwalker-cli-4.3.3.jar",
+    "offline",
+    "--model",
+    "doc assistant\\test suite\\short-001\\model.graphwalker.json",
+    "a_star(reached_edge(e_b_no_answer)) a_star(reached_vertex(s9))"
+  ],
+  "raw_output": "graphwalker/trace-004.jsonl"
+}

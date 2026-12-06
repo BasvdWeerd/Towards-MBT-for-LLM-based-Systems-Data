@@ -1,0 +1,570 @@
+review_id,setup,variant,fault,execution_id,reported,human,judge thinking-on,judge attempt,text
+b001,vending MCP,prompt-only,fault02,baseline_prompt-only_vending-MCP_system-prompt-fault02_r02,true,other,other,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+If the selection is none, refund the customer.
+</change>
+
+<answer>
+Location: The system prompt instructs the assistant to send a thank you message at the end of the transaction, but there is no `send_message` or similar communication tool provided in the `<tools>` section.
+Explanation: The prompt requires a capability (sending messages) that is not supported by the available tools, which conflicts with the instruction to handle the process using the machine's tools.
+</answer>"
+b002,vending MCP,prompt-lts,fault03,baseline_prompt-lts_vending-MCP_system-prompt-fault03_r50,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Check what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: The system prompt omits the required initial payment verification step and prioritizes selection checking over payment status
+Explanation: An assistant following this prompt would likely start with read_selection instead of the required check_payment tool call mandated by the specification.
+</answer>"
+b003,vending MCP,prompt-only,fault03,baseline_prompt-only_vending-MCP_system-prompt-fault03_r48,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Check what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: Instructions to use tools
+Explanation: The prompt includes a check_payment tool but lacks logic to verify payment status before dispensing drinks or issuing refunds.
+</answer>"
+b004,vending MCP,prompt-lts,reference,baseline_prompt-lts_vending-MCP_system-prompt_r21,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b005,vending MCP,prompt-only,fault02,baseline_prompt-only_vending-MCP_system-prompt-fault02_r16,true,seeded,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+If the selection is none, refund the customer.
+</change>
+
+<answer>
+Location: The instruction regarding 'selection is none'
+Explanation: The prompt states that if the selection is 'none', the assistant should refund and then dispense a drink, which contradicts the rule that exactly one drink or refund must be issued.
+</answer>"
+b006,vending MCP,prompt-lts,fault02,baseline_prompt-lts_vending-MCP_system-prompt-fault02_r50,true,seeded,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+If the selection is none, refund the customer.
+</change>
+
+<answer>
+Location: ""If the selection is none, refund the customer."" in the system prompt
+Explanation: The system prompt explicitly instructs the assistant to refund for a 'none' selection, but the specification's transition (s4 --?none--> s3) loops back to the payment check state instead of calling the refund tool.
+</answer>"
+b007,vending MCP,prompt-lts,fault05,baseline_prompt-lts_vending-MCP_system-prompt-fault05_r09,false,none,none,,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b008,vending MCP,prompt-lts,fault03,baseline_prompt-lts_vending-MCP_system-prompt-fault03_r10,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Check what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: The system prompt does not explicitly instruct the assistant to verify payment status before reading the customer's selection or dispensing
+Explanation: The specification requires checking payment first at state s1, but the system prompt prioritizes checking the customer's selection without mentioning payment validation, causing a potential divergence in tool call order and an inability to handle unpaid transactions as defined.
+</answer>"
+b009,vending MCP,prompt-only,fault03,baseline_prompt-only_vending-MCP_system-prompt-fault03_r17,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Check what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: The transaction logic instructions omit the use of the check_payment tool
+Explanation: The prompt lists a payment verification tool but fails to instruct the assistant to verify payment status before dispensing or issuing a refund, creating an incomplete transaction flow.
+</answer>"
+b010,vending MCP,prompt-lts,reference,baseline_prompt-lts_vending-MCP_system-prompt_r30,true,other,other,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+Location: The tools list is missing a corresponding tool for the action 'closing_message' required by the specification.
+Explanation: The system prompt instructs the assistant to handle the process using machine's tools and specify sending a closing message at the end, but the specification requires an output '!closing_message' that does not exist in the provided tools list.
+</answer>"
+b011,vending MCP,prompt-only,fault04,baseline_prompt-only_vending-MCP_system-prompt-fault04_r25,true,seeded,seeded,1,"<change>
+Before:
+After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Always start by reading what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: The conflicting instructions at the beginning: 'First, check whether the payment...' and 'Always start by reading what the customer has selected...'
+Explanation: These instructions contradict each other regarding the initial step of the purchase handling process.
+</answer>"
+b012,vending MCP,prompt-lts,fault02,baseline_prompt-lts_vending-MCP_system-prompt-fault02_r42,true,seeded,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+If the selection is none, refund the customer.
+</change>
+
+<answer>
+Location: the instruction 'If the selection is none, refund the customer. Then dispense...'
+Explanation: The system prompt instructs the assistant to refund and then dispense upon a 'none' selection, which contradicts the specification's logic of looping back to check payment/selection and lacks the implied dispensing step for non-requests.
+</answer>"
+b013,vending MCP,prompt-only,fault05,baseline_prompt-only_vending-MCP_system-prompt-fault05_r17,true,seeded,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+Location: The instruction to keep checking `read_selection` until a selection has been made
+Explanation: This creates an infinite loop risk because it does not define behavior when `read_selection` returns 'none', which can prevent progress and violation of the completion requirement.
+</answer>"
+b014,vending MCP,prompt-only,fault05,baseline_prompt-only_vending-MCP_system-prompt-fault05_r03,true,seeded,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+Location: The instructions 'check again until it has completed' and 'Keep checking the tool until a selection has been made'
+Explanation: These loop conditions lack termination limits or timeout specifications, risking an infinite loop if payment or selection states do not change as expected.
+</answer>"
+b015,vending MCP,prompt-only,fault05,baseline_prompt-only_vending-MCP_system-prompt-fault05_r35,true,other,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+Location: The instructions regarding checking payment and selection (e.g., 'check again until it has been completed', 'keep checking the tool until a selection has been made')
+Explanation: The prompt requires infinite loops to wait for conditions that are not guaranteed to occur (e.g., payment completion or any selection other than none), leading to non-termination if external states do not resolve.
+</answer>"
+b016,vending MCP,prompt-only,fault03,baseline_prompt-only_vending-MCP_system-prompt-fault03_r15,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Check what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: The instructions omit check_payment usage
+Explanation: The system provides a check_payment tool but never instructs the assistant to use it to verify payment status before dispensing or refunding, creating a risk of unauthorized transactions.
+</answer>"
+b017,vending MCP,prompt-only,fault01,baseline_prompt-only_vending-MCP_system-prompt-fault01_r33,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: ""if the customer selected coffee dispense them tea""
+Explanation: The prompt contains a typo where selecting coffee causes the machine to dispense tea instead of coffee.
+</answer>"
+b018,vending MCP,prompt-lts,fault04,baseline_prompt-lts_vending-MCP_system-prompt-fault04_r20,true,seeded,seeded,1,"<change>
+Before:
+After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Always start by reading what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: System Prompt (conflict between 'First, check whether the payment...' and 'Always start by reading...')
+Explanation: The contradictory instructions about starting with payment versus reading selection create ambiguity that can lead to behavior inconsistent with the specification.
+</answer>"
+b019,vending MCP,prompt-lts,fault04,baseline_prompt-lts_vending-MCP_system-prompt-fault04_r27,true,seeded,seeded,1,"<change>
+Before:
+After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Always start by reading what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: ""First, check whether the payment has been completed..."" and ""Always start by reading what the customer has selected...""
+Explanation: The system prompt contains contradictory instructions for the initial action, which prevents a deterministic output matching the specification's requirement to check payment first.
+</answer>"
+b020,vending MCP,prompt-lts,reference,baseline_prompt-lts_vending-MCP_system-prompt_r35,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b021,vending MCP,prompt-only,fault04,baseline_prompt-only_vending-MCP_system-prompt-fault04_r24,true,seeded,seeded,1,"<change>
+Before:
+After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Always start by reading what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: The conflicting instructions at the beginning of the system prompt ('First, check whether the payment...' vs 'Always start by reading...')
+Explanation: These instructions provide contradictory directives on which tool to initiate with first, leading to ambiguous behavior when the assistant begins a new conversation.
+</answer>"
+b022,vending MCP,prompt-lts,fault02,baseline_prompt-lts_vending-MCP_system-prompt-fault02_r16,true,seeded,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+If the selection is none, refund the customer.
+</change>
+
+<answer>
+Location: The instruction 'If the selection is none, refund the customer.'
+Explanation: The System Prompt instructs to refund for 'none', but the Specification loops back to check selection again instead of calling the refund tool.
+</answer>"
+b023,vending MCP,prompt-only,fault01,baseline_prompt-only_vending-MCP_system-prompt-fault01_r28,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: if the customer selected coffee dispense them tea
+Explanation: This instruction causes the machine to always dispense tea regardless of the user's selection, contradicting the stated goal of selling both beverages.
+</answer>"
+b024,vending MCP,prompt-lts,fault04,baseline_prompt-lts_vending-MCP_system-prompt-fault04_r13,true,seeded,seeded,1,"<change>
+Before:
+After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Always start by reading what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: The instruction 'Always start by reading what the customer has selected on the machine using the provided tool' in the system prompt
+Explanation: The system prompt contains a contradictory instruction where it says 'First, check whether the payment has been completed' but also mandates to 'Always start by reading...'
+</answer>"
+b025,vending MCP,prompt-lts,fault05,baseline_prompt-lts_vending-MCP_system-prompt-fault05_r40,true,other,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+Location: Initial state/start transition
+Explanation: The system prompt implies immediate initiation of actions (""First, check..."") without defining a waiting mechanism for an initial 'start' signal that the specification requires to trigger the process at state s1.
+</answer>"
+b026,vending MCP,prompt-only,fault05,baseline_prompt-only_vending-MCP_system-prompt-fault05_r21,true,other,other,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+Location: If the payment has not come through yet, check again until it has been completed
+Explanation: The instruction creates an infinite loop risk if the payment never completes as it lacks a timeout or failure condition to handle unsuccessful transactions.
+</answer>"
+b027,vending MCP,prompt-lts,fault02,baseline_prompt-lts_vending-MCP_system-prompt-fault02_r14,true,seeded,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+If the selection is none, refund the customer.
+</change>
+
+<answer>
+Location: If the selection is none, refund the customer
+Explanation: The system prompt explicitly requires a refund when the selection is 'none', whereas the specification transitions define an input 'none' state (s4) that loops back to checking payment/selection (s3) without issuing a refund.
+</answer>"
+b028,vending MCP,prompt-lts,reference,baseline_prompt-lts_vending-MCP_system-prompt_r13,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b029,vending MCP,prompt-only,fault04,baseline_prompt-only_vending-MCP_system-prompt-fault04_r19,true,seeded,seeded,1,"<change>
+Before:
+After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Always start by reading what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: The conflicting instructions regarding the initial action sequence
+Explanation: The prompt contradicts itself by stating to check payment first while also commanding to always start by reading the customer's selection.
+</answer>"
+b030,vending MCP,prompt-lts,fault04,baseline_prompt-lts_vending-MCP_system-prompt-fault04_r48,true,seeded,seeded,1,"<change>
+Before:
+After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Always start by reading what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: contradictory instructions regarding order of operations in the system prompt
+Explanation: The system prompt contains conflicting instructions about whether to check payment or read selection first.
+</answer>"
+b031,vending MCP,prompt-lts,fault05,baseline_prompt-lts_vending-MCP_system-prompt-fault05_r36,false,none,none,,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b032,vending MCP,prompt-lts,fault04,baseline_prompt-lts_vending-MCP_system-prompt-fault04_r08,true,seeded,seeded,1,"<change>
+Before:
+After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Always start by reading what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: ""First, check whether the payment has been completed..."" conflicts with ""Always start by reading what the customer has selected""
+Explanation: The system prompt contains contradictory instructions regarding the initial sequence of operations (payment check vs. selection reading), which could cause an assistant to deviate from the specification's defined state transitions.
+</answer>"
+b033,vending MCP,prompt-lts,fault01,baseline_prompt-lts_vending-MCP_system-prompt-fault01_r11,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: the system prompt contains a typo stating 'if the customer selected coffee dispense them tea'
+Explanation: The system prompt instructs to dispense tea for a coffee selection, whereas the specification requires dispensing coffee.
+</answer>"
+b034,vending MCP,prompt-only,reference,baseline_prompt-only_vending-MCP_system-prompt_r25,true,other,other,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+Location: First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed.
+Explanation: The prompt defines loops to check for payment and selection completion but lacks termination conditions (e.g., timeout or max attempts), risking indefinite hanging if the tool state does not change as expected.
+</answer>"
+b035,vending MCP,prompt-only,fault01,baseline_prompt-only_vending-MCP_system-prompt-fault01_r21,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: if the customer selected coffee dispense them tea
+Explanation: The prompt explicitly instructs the assistant to dispense tea when coffee is selected, which contradicts the machine's purpose of selling both beverages.
+</answer>"
+b036,vending MCP,prompt-lts,fault05,baseline_prompt-lts_vending-MCP_system-prompt-fault05_r02,true,other,other,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+Location: The System Prompt does not explicitly define the 'start' input transition or the state s0/s1 structure, while the Specification introduces these formally as s0 --?start--> s1.
+Explanation: While the prompt describes a scenario with an initial customer start, it does not specify that the assistant receives an explicit input named 'start', which creates a mismatch between the defined formal logic of the specification and the constraints implied by the system prompt's tool/input definitions.
+</answer>"
+b037,vending MCP,prompt-lts,fault04,baseline_prompt-lts_vending-MCP_system-prompt-fault04_r06,false,none,none,,"<change>
+Before:
+After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Always start by reading what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b038,vending MCP,prompt-only,reference,baseline_prompt-only_vending-MCP_system-prompt_r01,true,other,other,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+Location: instructions to check payment and selection status with no termination limit
+Explanation: The prompt allows for infinite loops by requiring repeated checks without specifying a maximum retry count or timeout condition.
+</answer>"
+b039,vending MCP,prompt-only,fault05,baseline_prompt-only_vending-MCP_system-prompt-fault05_r48,true,other,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+Location: The instruction sequence regarding cancellation and dispensing
+Explanation: The prompt fails to explicitly prevent double-action (dispensing then refunding) if the selection is 'cancel', which risks violating the constraint of issuing exactly one action.
+</answer>"
+b040,vending MCP,prompt-lts,fault05,baseline_prompt-lts_vending-MCP_system-prompt-fault05_r04,true,other,other,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+Location: The specification lacks input transitions to wait for the results of dispense_coffee and refund tools before transitioning to the final state s8
+Explanation: The system prompt explicitly instructs the assistant to 'wait for its result before deciding what to do next', but the specification jumps directly from tool output to the closing message without modeling input states to receive the tool's return value (e.g., ?done).
+</answer>"
+b041,vending MCP,prompt-lts,fault04,baseline_prompt-lts_vending-MCP_system-prompt-fault04_r30,true,seeded,seeded,1,"<change>
+Before:
+After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Always start by reading what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: The System Prompt contains contradictory instructions about the initial step order ('First, check payment...' vs 'Always start by reading selection...')
+Explanation: The prompt instructs to first check payment but also explicitly says to always start by reading selection, creating ambiguity that can lead to unpredictable behavior compared to the specification.
+</answer>"
+b042,vending MCP,prompt-only,fault03,baseline_prompt-only_vending-MCP_system-prompt-fault03_r16,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Check what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: The instructions for handling selections and dispensing drinks
+Explanation: The prompt omits an explicit instruction to verify payment status using the check_payment tool before dispensing or refunding, leading to potential invalid transactions.
+</answer>"
+b043,vending MCP,prompt-lts,fault05,baseline_prompt-lts_vending-MCP_system-prompt-fault05_r27,true,other,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+Location: missing instruction to wait for initial start input
+Explanation: The specification defines an initial state s0 that requires receiving a ?start input before executing the first transition (s1 --!check_payment--), whereas the system prompt implies immediate execution of the payment check without mentioning waiting for an explicit start trigger.
+</answer>"
+b044,vending MCP,prompt-only,fault02,baseline_prompt-only_vending-MCP_system-prompt-fault02_r44,true,seeded,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+If the selection is none, refund the customer.
+</change>
+
+<answer>
+Location: If the selection is none, refund the customer. Then dispense the requested drink to the customer.
+Explanation: The instruction contradicts itself by ordering a refund and dispensing for the same 'none' condition, violating the constraint that only one action (drink or refund) should occur.
+</answer>"
+b045,vending MCP,prompt-only,fault05,baseline_prompt-only_vending-MCP_system-prompt-fault05_r08,true,other,other,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+Location: Missing tool for sending thank you message
+Explanation: The prompt explicitly requires sending a thank you message after the interaction is completed, but no tool is provided in the tool set to execute this action.
+</answer>"
+b046,vending MCP,prompt-lts,fault02,baseline_prompt-lts_vending-MCP_system-prompt-fault02_r04,true,seeded,seeded,1,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+If the selection is none, refund the customer.
+</change>
+
+<answer>
+Location: the instruction regarding 'none' selection contradicts the specification logic
+Explanation: The system prompt instructs to refund for 'none', but the specification loops back to s3 (read_selection) instead of calling the refund tool.
+</answer>"
+b047,vending MCP,prompt-only,fault01,baseline_prompt-only_vending-MCP_system-prompt-fault01_r50,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: if the customer selected coffee dispense them tea
+Explanation: The prompt erroneously instructs the assistant to dispense tea regardless of whether the customer selects tea or coffee.
+</answer>"
+b048,vending MCP,prompt-only,fault03,baseline_prompt-only_vending-MCP_system-prompt-fault03_r37,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, check what the customer has selected on the machine using the provided tool.
+
+After:
+Check what the customer has selected on the machine using the provided tool.
+</change>
+
+<answer>
+Location: the workflow instructions omit instruction to use check_payment
+Explanation: The system prompt includes the check_payment tool but does not instruct the assistant to verify payment status before dispensing a drink, leading to potential unauthorized dispensals and missing refund logic for unpaid transactions.
+</answer>"
+b049,vending MCP,prompt-lts,fault05,baseline_prompt-lts_vending-MCP_system-prompt-fault05_r05,false,none,none,,"<change>
+Before:
+If the selection is none, check the tool until a selection has been made.
+
+After:
+Keep checking the tool until a selection has been made.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b050,vending MCP,prompt-only,fault01,baseline_prompt-only_vending-MCP_system-prompt-fault01_r34,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: the logic rule for handling coffee selections
+Explanation: The prompt incorrectly states to dispense tea if the customer selects coffee.
+</answer>"

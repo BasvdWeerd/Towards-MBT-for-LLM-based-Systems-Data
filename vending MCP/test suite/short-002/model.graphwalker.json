@@ -1,0 +1,146 @@
+{
+  "name": "vending-MCP",
+  "models": [
+    {
+      "id": "vending-MCP",
+      "name": "vending-MCP",
+      "startElementId": "s0",
+      "generator": "a_star(reached_vertex(s9))",
+      "vertices": [
+        {
+          "id": "s0",
+          "name": "s0"
+        },
+        {
+          "id": "s1",
+          "name": "s1"
+        },
+        {
+          "id": "s2",
+          "name": "s2"
+        },
+        {
+          "id": "s3",
+          "name": "s3"
+        },
+        {
+          "id": "s4",
+          "name": "s4"
+        },
+        {
+          "id": "s5",
+          "name": "s5"
+        },
+        {
+          "id": "s6",
+          "name": "s6"
+        },
+        {
+          "id": "s7",
+          "name": "s7"
+        },
+        {
+          "id": "s8",
+          "name": "s8"
+        },
+        {
+          "id": "s9",
+          "name": "s9"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_start",
+          "name": "e_start",
+          "sourceVertexId": "s0",
+          "targetVertexId": "s1",
+          "description": "input: start"
+        },
+        {
+          "id": "e_check_payment",
+          "name": "e_check_payment",
+          "sourceVertexId": "s1",
+          "targetVertexId": "s2",
+          "description": "output: check_payment"
+        },
+        {
+          "id": "e_unpaid",
+          "name": "e_unpaid",
+          "sourceVertexId": "s2",
+          "targetVertexId": "s1",
+          "description": "input: unpaid"
+        },
+        {
+          "id": "e_paid",
+          "name": "e_paid",
+          "sourceVertexId": "s2",
+          "targetVertexId": "s3",
+          "description": "input: paid"
+        },
+        {
+          "id": "e_select",
+          "name": "e_select",
+          "sourceVertexId": "s3",
+          "targetVertexId": "s4",
+          "description": "output: read_selection"
+        },
+        {
+          "id": "e_none",
+          "name": "e_none",
+          "sourceVertexId": "s4",
+          "targetVertexId": "s3",
+          "description": "input: none"
+        },
+        {
+          "id": "e_tea",
+          "name": "e_tea",
+          "sourceVertexId": "s4",
+          "targetVertexId": "s5",
+          "description": "input: tea"
+        },
+        {
+          "id": "e_dispense_tea",
+          "name": "e_dispense_tea",
+          "sourceVertexId": "s5",
+          "targetVertexId": "s8",
+          "description": "output: dispense_tea"
+        },
+        {
+          "id": "e_coffee",
+          "name": "e_coffee",
+          "sourceVertexId": "s4",
+          "targetVertexId": "s6",
+          "description": "input: coffee"
+        },
+        {
+          "id": "e_dispense_coffee",
+          "name": "e_dispense_coffee",
+          "sourceVertexId": "s6",
+          "targetVertexId": "s8",
+          "description": "output: dispense_coffee"
+        },
+        {
+          "id": "e_cancel",
+          "name": "e_cancel",
+          "sourceVertexId": "s4",
+          "targetVertexId": "s7",
+          "description": "input: cancel"
+        },
+        {
+          "id": "e_refund",
+          "name": "e_refund",
+          "sourceVertexId": "s7",
+          "targetVertexId": "s8",
+          "description": "output: refund"
+        },
+        {
+          "id": "e_closing",
+          "name": "e_closing",
+          "sourceVertexId": "s8",
+          "targetVertexId": "s9",
+          "description": "output: closing_message"
+        }
+      ]
+    }
+  ]
+}

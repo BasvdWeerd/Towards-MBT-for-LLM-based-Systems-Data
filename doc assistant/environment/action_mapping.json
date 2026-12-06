@@ -1,0 +1,38 @@
+{
+  "tools": [
+    {
+      "name": "search_A",
+      "label": "search_A",
+      "source": "A",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "description": "The text to search for.",
+          "required": true
+        }
+      ],
+      "description": "Searches source A. Returns the documents that match the query, or an empty list."
+    },
+    {
+      "name": "search_B",
+      "label": "search_B",
+      "source": "B",
+      "parameters": [
+        {
+          "name": "query",
+          "type": "string",
+          "description": "The text to search for.",
+          "required": true
+        }
+      ],
+      "description": "Searches source B. Returns the documents that match the query, or an empty list."
+    }
+  ],
+  "chat_outputs": [
+    "ask_specification",
+    "report_answer",
+    "report_no_answer"
+  ],
+  "message_outputs": []
+}

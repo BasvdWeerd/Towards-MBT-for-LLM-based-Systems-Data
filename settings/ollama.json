@@ -1,0 +1,11 @@
+{
+  "locked_version": "0.40.14",
+  "why": "Exact outputs depend on the Ollama version: replaying recorded requests of the earlier collections (0.40.8) on 0.40.14 reproduced only about a third of the responses. All final data must come from one version.",
+  "how_it_is_locked": [
+    "The Ollama app setting that downloads updates automatically (auto_update_enabled in the app's settings database) is switched off in the app.",
+    "No update installer may be staged: %LOCALAPPDATA%\\Ollama\\updates_v2 must be empty, because a staged installer is installed the next time the Ollama app starts.",
+    "Scripts/run_final_collection.py refuses to start unless it finds the locked version, the registered model digest, no staged update and the setting switched off; every command also passes --require-ollama-version, so a run stops if the version changes while it runs.",
+    "Every execution record stores the Ollama version."
+  ],
+  "to_update_deliberately": "Only between collections: install the new version, change locked_version here and in collection.json, and record why."
+}

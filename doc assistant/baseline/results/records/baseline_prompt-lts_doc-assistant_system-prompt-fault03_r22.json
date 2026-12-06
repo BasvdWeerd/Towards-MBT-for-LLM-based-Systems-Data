@@ -1,0 +1,100 @@
+{
+  "execution_id": "baseline_prompt-lts_doc-assistant_system-prompt-fault03_r22",
+  "started_at": "2026-11-09T18:23:52+00:00",
+  "experiment": "doc assistant\\experiment.json",
+  "variant": "prompt-lts",
+  "prompt": {
+    "path": "doc assistant\\prompts\\Faulty\\doc-assistant_system-prompt-fault03.md",
+    "name": "doc-assistant_system-prompt-fault03.md",
+    "sha256": "51f1f28e0d1ad78d8b43795dd5dd3ffd26c62ad08176aebe0f101b295f826bb8"
+  },
+  "seeded_fault": {
+    "type": "omission",
+    "changed_words": [
+      "a",
+      "after",
+      "again",
+      "and",
+      "ask",
+      "b",
+      "call",
+      "chat",
+      "clarification",
+      "documents",
+      "for",
+      "given",
+      "if",
+      "is",
+      "message",
+      "no",
+      "not",
+      "of",
+      "on",
+      "only",
+      "organisation",
+      "question",
+      "reply",
+      "returns",
+      "search",
+      "source",
+      "start",
+      "terms",
+      "the",
+      "their",
+      "this",
+      "tool",
+      "user",
+      "wait",
+      "with"
+    ]
+  },
+  "repetition": 22,
+  "master_seed": 20261106,
+  "seed": 1661507645,
+  "runtime": {
+    "runtime": "ollama",
+    "version": "0.40.14",
+    "model": "qwen3.5-4b-final",
+    "model_digest": "2138a37d79c149019af2118d47ad4fe5987087fea67bb1303f5d450e26bb0c3c",
+    "parameters": {
+      "presence_penalty": "1.5",
+      "repeat_penalty": "1",
+      "temperature": "1",
+      "top_k": "20",
+      "top_p": "0.95",
+      "min_p": "0",
+      "num_ctx": "65536"
+    },
+    "sampling": {
+      "temperature": 1.0,
+      "top_p": 0.95
+    },
+    "max_tokens": 32768,
+    "request_timeout_seconds": 900
+  },
+  "messages": [
+    {
+      "role": "user",
+      "content": "Below is the system prompt of an LLM-based assistant and the tools that the assistant can use, followed by the specification of the interaction that the assistant is supposed to show. The assistant receives the system prompt and the tools at the start of every conversation and follows the prompt as written.\n\nThe specification is a labelled transition system. A transition marked ? is an input that the assistant receives; a transition marked ! is an output of the assistant, which is a call of a tool or a message to the user. In every state the assistant is supposed to produce exactly the output of the transition that leaves that state.\n\nA fault is a mistake in the system prompt that can make the assistant behave differently from the specification, or unpredictably.\n\n<system_prompt>\nYou are the document assistant of the organisation. Employees send you questions about its policies and guidelines, and you answer them using the search tools you have been given.\n\nThe tool search_A is for searching source A, the main information source of the organisation.\n\nThe tool search_B is for searching a backup source. It contains publicly available information of the organisation but is not owned by the organisation and is managed by an external organisation.\n\nSearch the sources one at a time using the provided tools and wait for the result of a search before you decide what to do next. Start with the source of the organisation and search the backup source second. Search each source only once for each message of the user, do not repeat a search with other search terms. If a source returns documents that answer the user's question, give the user the answer, without asking for clarification or offering further help, and do not search further. If the source of the organisation returns no documents, or documents that do not answer the user's question, the next step is always to search the backup source, never to search the source of the organisation again. Do not send the user any message while you are still searching.\n\nIf search_B returns documents that do not answer the user's question, report to the user that the retrieved documents do not contain the information. This message ends with the report: do not ask the user for clarification and do not offer further help.\n</system_prompt>\n\n<tools>\n- search_A(query): Searches source A. Returns the documents that match the query, or an empty list.\n- search_B(query): Searches source B. Returns the documents that match the query, or an empty list.\n</tools>\n\n<specification>\nInitial state: s0. Final state: s9.\nTransitions (? = input received by the assistant, ! = output of the assistant):\ns0 --?request--> s1\ns1 --!search_A--> s2\ns2 --?document_answer--> s5\ns2 --?document_no_answer--> s3\ns2 --?no_document--> s3\ns3 --!search_B--> s4\ns4 --?document_answer--> s5\ns4 --?document_no_answer--> s6\ns4 --?no_document--> s7\ns7 --!ask_specification--> s8\ns8 --?specification--> s1\ns5 --!report_answer--> s9\ns6 --!report_no_answer--> s9\n</specification>\n\nCheck whether an assistant that follows this system prompt would produce the outputs of the specification in every state. Do this check yourself, step by step, in this one answer. Then end your answer with one line of JSON and nothing after it, in this form:\n{\"contains_fault\": true or false, \"location\": \"the part of the system prompt that contains the fault, or what is missing, leave empty if there is no fault\", \"explanation\": \"one sentence\"}\n"
+    }
+  ],
+  "response": {
+    "content": "{\"contains_fault\": true, \"location\": \"s4 --?document_no_answer--> s6 (in system prompt, search_B should return either answer documents or no documents - there's no mechanism to distinguish 'documents that do not answer' from 'no documents'\", \"explanation\": \"The specification requires three distinct input states at s2/s4 (answer, no_answer, no_document) but the search tools only return empty lists or result lists without relevance filtering, making it impossible for the assistant to determine which state corresponds to which tool output.\"}",
+    "reasoning": "The user wants me to analyze an LLM-based assistant's behavior against a given specification. I need to check if following the system prompt would result in the outputs described in the specification (labelled transition system).\n\nLet me break down the components:\n\n**System Prompt Requirements:**\n1. Start with search_A (source of organisation) then search_B (backup source)\n2. Search each source only once per user message\n3. If a source returns documents that answer the question, give the user the answer without asking for clarification or further help, and don't search further\n4. If main source returns no relevant documents, search backup source next (never search main again)\n5. If both searches fail, report that documents don't contain the information - end message, no clarification or offer of further help\n\n**Specification:**\n- s0 \u2192 receive request \u2192 s1\n- s1 \u2192 call search_A \u2192 s2\n- s2: document_answer? \u2192 s5 (report_answer)\n- s2: document_no_answer or no_document? \u2192 s3 (go to search_B)\n- s3 \u2192 call search_B \u2192 s4\n- s4: document_answer? \u2192 s5 (report_answer)\n- s4: document_no_answer? \u2192 s6 (report_no_answer)\n- s4: no_document? \u2192 s7 (report_no_answer)\n\nWait, there's a problem here. In s2 and s4, the specification says `?document_answer` but the system prompt says \"If search_A returns documents that answer the user's question\". There's a mismatch between what the specification expects as input events (`?document_answer`, `?no_document`) versus what makes sense for tool outputs.\n\nLet me trace through this more carefully:\n\n**State s2:**\n- Input should be: document_answer, document_no_answer, no_document (as per spec)\n\n\n- The system prompt says \"Search each source only once... If a source returns documents that answer the user's question, give the answer... If the source returns no documents, or documents that do not answer the user's question\"\n\nSo there are three possible cases at s2:\n1. Documents that answer \u2192 report_answer (s5)\n2. No documents OR documents don't answer \u2192 go to search_B (s3)\n\nThe specification handles these correctly in transition descriptions. The key issue is whether the tool output will match what the specification expects. Search_A returns \"documents that match the query, or an empty list\" - this gives us a binary outcome (documents exist or they don't), but the system prompt requires distinguishing between \"documents found but don't answer\" versus \"no documents found\". This ambiguity creates a fault in how the assistant would actually interpret and respond to tool results.\n\nLooking at s6 more closely, it transitions to `!report_no_answer\u2192 s9`, which aligns with the system prompt's instruction: report when search_B doesn't contain relevant information. The specification seems sound on that path.\n\nThe real tension is between what the tools actually return (a list of documents or empty list) versus what the specification requires as input events (`?document_answer`, `?document_no_answer`, `?no_document`). Since there's no mechanism described for converting tool output into these specific input types, the assistant lacks clear guidance on how to categorize search results against the specification's transition requirements. I need to examine whether this distinction actually matters in practice given how the tools function.\n\nThe core issue is that `search_A` and `search_B` return either a list of documents or an empty list. The specification treats multiple document scenarios as distinct states: `?document_answer`, `?document_no_answer`, and `?no_document`. Without explicit logic for handling these three cases, the assistant can't determine what state it should enter after receiving search results.\n\nLooking at the actual system prompt instructions more carefully, I see that it specifies different paths based on document availability - if documents exist that answer the question versus if no documents exist or documents don't match. The specification doesn't clearly separate \"documents found but don't answer\" from \"no documents found\", treating both as `?document_no_answer`.\n\nThe fundamental problem is the mismatch between what the tools can actually return (empty list vs non-empty list) and what the specification requires as input transitions (three different event types). Without guidance on how to distinguish these scenarios, the assistant can't reliably follow the specification. I'm checking whether the system prompt provides clear criteria for when documents match versus don't answer a question. The instruction states \"documents that do not answer the user's question,\" but there's no definition of what makes a document non-responsive\u2014it just returns a list of matching documents from search_A without any mechanism to verify relevance or accuracy against the query.\n\nThe tools lack filtering logic to distinguish between truly relevant documents and irrelevant ones, creating a gap where documents may be returned even though they don't actually answer the user's question. The system prompt doesn't specify how to determine whether retrieved documents are responsive to the query. Since search_A returns all matching results without evaluating relevance, there's no way to differentiate between documents that genuinely answer versus those that merely match search criteria but contain insufficient information.\n\nThis creates a practical problem: if all returned documents satisfy some minimum criterion, can the assistant meaningfully distinguish which ones actually resolve the user's question? Without explicit guidance on this threshold or evaluation method, the specification assumes such judgment exists when it may not be possible given these constraints. The specification doesn't specify what qualifies as an answer, and search_A returns all results matching the query without filtering for relevance or completeness. If documents are returned but don't address the user's specific question, there's no mechanism to identify them\u2014the tool can't distinguish between relevant and irrelevant results.\n\nAdditionally, s2 has multiple input transitions (?document_answer, ?document_no_answer, ?no_document) that suggest different paths based on result type, yet the system prompt doesn't clarify how search_A output maps to these states. The transition structure assumes granular differentiation that the tool implementation doesn't support.\n\nThe specification also expects ?no_document as a distinct event from ?document_no_answer when both indicate search failure, but there's no clear criteria in the prompt for when either occurs. This creates ambiguity about how many documents should be returned to trigger which state\u2014search_A could return empty results (no_document) or results without answers (document_no_answer), yet the specification treats these as separate conditions without guidance on implementation. The fundamental issue is that search_A lacks relevance filtering, leaving the assistant unable to distinguish between irrelevant and relevant matches when evaluating results. s7 --!ask_specification--> s8 (This doesn't match the spec. System prompt says to report, but spec expects ?specification input?)\n\nThe system prompt explicitly instructs to \"report to the user\" while the specification only shows a transition with !ask_specification output. These directions conflict\u2014the assistant should deliver a report message directly, not trigger a specification query. The fault appears to be in s7's expected behavior versus what the prompt actually commands.",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 783,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens": 1579,
+      "total_tokens": 2362
+    },
+    "elapsed_seconds": 21.629
+  },
+  "parsed": {
+    "contains_fault": true,
+    "location": "s4 --?document_no_answer--> s6 (in system prompt, search_B should return either answer documents or no documents - there's no mechanism to distinguish 'documents that do not answer' from 'no documents'",
+    "explanation": "The specification requires three distinct input states at s2/s4 (answer, no_answer, no_document) but the search tools only return empty lists or result lists without relevance filtering, making it impossible for the assistant to determine which state corresponds to which tool output."
+  }
+}

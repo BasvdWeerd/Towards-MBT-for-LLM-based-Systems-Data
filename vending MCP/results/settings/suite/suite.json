@@ -1,0 +1,58 @@
+{
+  "suite_id": "short-002",
+  "model_id": "vending-MCP",
+  "source_model": "vending MCP\\lts_model.json",
+  "source_model_sha256": "7ee175f6990fdaa9a7c97141fb9c65c5e40816668e0231135a4a6c41a8531666",
+  "model_snapshot": "model.lts.json",
+  "model_snapshot_sha256": "7ee175f6990fdaa9a7c97141fb9c65c5e40816668e0231135a4a6c41a8531666",
+  "graphwalker_model": "model.graphwalker.json",
+  "graphwalker_model_sha256": "3603e1466df401ea9a835280d73c2c177f795b999d28a4459821a3c882237f1b",
+  "graphwalker_version": "org.graphwalker version: 4.3.3-1c28d9c\n\norg.graphwalker is open source software licensed under MIT license\nThe software (and it's source) can be downloaded from http://graphwalker.org\nFor a complete list of this package software dependencies, see http://graphwalker.org/archive/site/graphwalker-cli/dependencies.html",
+  "graphwalker_jar_sha256": "8300b4ad7faf2ad2c0acde9ec0a6ffbbafe59ce51d05b5e00e971272c9364317",
+  "strategy": "short_full_coverage",
+  "coverage_target": 1.0,
+  "completion_states": [
+    "s9"
+  ],
+  "timeout_seconds": 30,
+  "target_transitions": [
+    "e_start",
+    "e_unpaid",
+    "e_none",
+    "e_coffee",
+    "e_cancel"
+  ],
+  "traces": [
+    "traces/trace-001.json",
+    "traces/trace-002.json",
+    "traces/trace-003.json",
+    "traces/trace-004.json",
+    "traces/trace-005.json"
+  ],
+  "trace_count": 5,
+  "planned_transition_count": 39,
+  "trace_transition_counts": [
+    7,
+    9,
+    9,
+    7,
+    7
+  ],
+  "covered_transitions": [
+    "e_cancel",
+    "e_check_payment",
+    "e_closing",
+    "e_coffee",
+    "e_dispense_coffee",
+    "e_dispense_tea",
+    "e_none",
+    "e_paid",
+    "e_refund",
+    "e_select",
+    "e_start",
+    "e_tea",
+    "e_unpaid"
+  ],
+  "uncovered_transitions": [],
+  "transition_coverage": 1.0
+}

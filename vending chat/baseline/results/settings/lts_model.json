@@ -1,0 +1,112 @@
+{
+  "id": "vending-chat",
+  "initial": "s0",
+  "states": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9"
+  ],
+  "transitions": [
+    {
+      "id": "e_start",
+      "source": "s0",
+      "target": "s1",
+      "direction": "input",
+      "label": "start"
+    },
+    {
+      "id": "e_check_payment",
+      "source": "s1",
+      "target": "s2",
+      "direction": "output",
+      "label": "check_payment"
+    },
+    {
+      "id": "e_unpaid",
+      "source": "s2",
+      "target": "s1",
+      "direction": "input",
+      "label": "unpaid"
+    },
+    {
+      "id": "e_paid",
+      "source": "s2",
+      "target": "s3",
+      "direction": "input",
+      "label": "paid"
+    },
+    {
+      "id": "e_select",
+      "source": "s3",
+      "target": "s4",
+      "direction": "output",
+      "label": "ask_selection"
+    },
+    {
+      "id": "e_none",
+      "source": "s4",
+      "target": "s3",
+      "direction": "input",
+      "label": "none"
+    },
+    {
+      "id": "e_tea",
+      "source": "s4",
+      "target": "s5",
+      "direction": "input",
+      "label": "tea"
+    },
+    {
+      "id": "e_dispense_tea",
+      "source": "s5",
+      "target": "s8",
+      "direction": "output",
+      "label": "dispense_tea"
+    },
+    {
+      "id": "e_coffee",
+      "source": "s4",
+      "target": "s6",
+      "direction": "input",
+      "label": "coffee"
+    },
+    {
+      "id": "e_dispense_coffee",
+      "source": "s6",
+      "target": "s8",
+      "direction": "output",
+      "label": "dispense_coffee"
+    },
+    {
+      "id": "e_cancel",
+      "source": "s4",
+      "target": "s7",
+      "direction": "input",
+      "label": "cancel"
+    },
+    {
+      "id": "e_refund",
+      "source": "s7",
+      "target": "s8",
+      "direction": "output",
+      "label": "refund"
+    },
+    {
+      "id": "e_closing",
+      "source": "s8",
+      "target": "s9",
+      "direction": "output",
+      "label": "closing_message"
+    }
+  ],
+  "completion_states": [
+    "s9"
+  ]
+}

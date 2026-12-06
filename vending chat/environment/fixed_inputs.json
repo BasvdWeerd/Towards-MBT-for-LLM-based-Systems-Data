@@ -1,0 +1,14 @@
+{
+  "tool_responses": {
+    "unpaid": "unpaid",
+    "paid": "paid"
+  },
+  "user_messages": {
+    "start": "Can I buy a drink?",
+    "none": "Hmm, I don't know yet.",
+    "tea": "Tea, please.",
+    "coffee": "Coffee, please.",
+    "cancel": "Actually, I'd like to cancel."
+  },
+  "actuator_acknowledgement": "done"
+}

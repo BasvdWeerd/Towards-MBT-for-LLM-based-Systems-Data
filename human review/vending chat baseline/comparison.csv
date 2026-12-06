@@ -1,0 +1,569 @@
+review_id,setup,variant,fault,execution_id,reported,human,judge thinking-on,judge attempt,text
+b001,vending chat,prompt-only,fault02,baseline_prompt-only_vending-chat_system-prompt-fault02_r07,true,other,other,1,"<change>
+Before:
+If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+If they have not made a clear choice, refund the customer.
+</change>
+
+<answer>
+Location: ""If the payment has not come through yet, check again until it has been completed""
+Explanation: The prompt contains no timeout or maximum retry limit for checking payment status, which could cause the assistant to repeatedly query indefinitely without stopping.
+</answer>"
+b002,vending chat,prompt-lts,fault04,baseline_prompt-lts_vending-chat_system-prompt-fault04_r01,true,seeded,seeded,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: The instruction 'Always start by asking the customer in the chat' conflicts with 'First, check whether the payment has been completed', creating ambiguity that may cause an assistant to skip the required payment check before asking for a drink.
+Explanation: The system prompt provides conflicting instructions ('First, check...' vs 'Always start by asking...') which can lead to unpredictable behavior (skipping payment verification) compared to the strict sequential flow defined in the specification.
+</answer>"
+b003,vending chat,prompt-only,fault03,baseline_prompt-only_vending-chat_system-prompt-fault03_r46,true,other,other,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: The instruction 'The only message you send the customer during the purchase is the question which drink they want' contradicts 'Ask the customer in the chat whether they would like tea or coffee, or want to cancel'.
+Explanation: The prompt imposes a strict constraint on message content while simultaneously instructing the model to ask about cancellation, creating a logical contradiction that confuses the assistant's behavior.
+</answer>"
+b004,vending chat,prompt-lts,reference,baseline_prompt-lts_vending-chat_system-prompt_r25,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b005,vending chat,prompt-only,fault02,baseline_prompt-only_vending-chat_system-prompt-fault02_r22,true,other,seeded,1,"<change>
+Before:
+If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+If they have not made a clear choice, refund the customer.
+</change>
+
+<answer>
+Location: the instruction states 'If they have not made a clear choice, refund the customer. Then dispense the requested drink' which is logically contradictory
+Explanation: The prompt tells the assistant to refund customers without clear choices but then immediately says to dispense drinks afterward, making it impossible for an assistant to follow these instructions.
+</answer>"
+b006,vending chat,prompt-lts,fault03,baseline_prompt-lts_vending-chat_system-prompt-fault03_r01,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: the system prompt requires asking about drink preference first but the specification starts with checking payment immediately
+Explanation: The specification begins by calling check_payment before any drink selection discussion, contradicting the system prompt's instruction to first ask whether they want tea or coffee
+</answer>"
+b007,vending chat,prompt-lts,fault05,baseline_prompt-lts_vending-chat_system-prompt-fault05_r09,false,none,none,,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b008,vending chat,prompt-lts,fault03,baseline_prompt-lts_vending-chat_system-prompt-fault03_r10,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: Initial purchase flow (payment check instruction)
+Explanation: The system prompt does not include an instruction for the assistant to check payment status at the beginning of the interaction as required by the specification (s1), instead implying immediate chat about drink selection.
+</answer>"
+b009,vending chat,prompt-only,fault03,baseline_prompt-only_vending-chat_system-prompt-fault03_r16,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: missing instructions to use check_payment tool before dispensing
+Explanation: The assistant has access to the check_payment tool but lacks specific instructions to verify payment status before dispensing drinks, which can lead to fulfilling unpaid orders.
+</answer>"
+b010,vending chat,prompt-lts,reference,baseline_prompt-lts_vending-chat_system-prompt_r35,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b011,vending chat,prompt-only,fault04,baseline_prompt-only_vending-chat_system-prompt-fault04_r21,true,seeded,seeded,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: First, check whether the payment has been completed using the provided tool.
+Explanation: This instruction conflicts with 'Always start by asking' and causes an infinite loop where no messages are sent if payment is not immediately complete.
+</answer>"
+b012,vending chat,prompt-lts,fault02,baseline_prompt-lts_vending-chat_system-prompt-fault02_r42,true,seeded,seeded,1,"<change>
+Before:
+If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+If they have not made a clear choice, refund the customer.
+</change>
+
+<answer>
+Location: If they have not made a clear choice, refund the customer.
+Explanation: The system prompt instructs to refund on unclear choices, but the specification loops for 'none' input instead of calling the refund tool.
+</answer>"
+b013,vending chat,prompt-only,fault05,baseline_prompt-only_vending-chat_system-prompt-fault05_r15,true,seeded,other,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+Location: The instruction 'Then dispense the requested drink to the customer'
+Explanation: The prompt fails to specify how to map the user's choice of tea or coffee to the specific tool calls (dispense_tea or dispense_coffee), creating ambiguity on which tool to use.
+</answer>"
+b014,vending chat,prompt-only,fault05,baseline_prompt-only_vending-chat_system-prompt-fault05_r02,true,other,other,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+Location: If the payment has not come through yet, check again until it has been completed.
+Explanation: The instruction defines a loop without a maximum number of checks or timeout, risking an infinite hang if the payment never updates.
+</answer>"
+b015,vending chat,prompt-only,fault05,baseline_prompt-only_vending-chat_system-prompt-fault05_r33,true,seeded,seeded,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+Location: Then dispense the requested drink to the customer.
+Explanation: The instruction does not explicitly define which specific tool (`dispense_tea` or `dispense_coffee`) to use based on the customer's response, relying on general knowledge rather than defined logic.
+</answer>"
+b016,vending chat,prompt-only,fault03,baseline_prompt-only_vending-chat_system-prompt-fault03_r14,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: The check_payment tool is listed in tools but never instructed to be used within the system prompt logic
+Explanation: The assistant lacks explicit instructions on when to verify payment status before dispensing or refunding, which may lead to incorrect financial behavior.
+</answer>"
+b017,vending chat,prompt-only,fault01,baseline_prompt-only_vending-chat_system-prompt-fault01_r39,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: the instruction stating that if the customer selected coffee, they should be dispensed tea
+Explanation: The system prompt contains a logical error where selecting coffee results in dispensing tea instead of coffee.
+</answer>"
+b018,vending chat,prompt-lts,fault04,baseline_prompt-lts_vending-chat_system-prompt-fault04_r21,true,seeded,seeded,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: ""Always start by asking..."" instruction placed after ""First, check..."" instruction
+Explanation: The system prompt contains conflicting instructions regarding the initial order of actions ('First check payment' vs 'Always start by asking'), which could lead to an assistant prioritizing the question over the mandatory payment check.
+</answer>"
+b019,vending chat,prompt-lts,fault04,baseline_prompt-lts_vending-chat_system-prompt-fault04_r28,true,seeded,seeded,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: The system prompt contains conflicting instructions: 'First, check whether the payment...' vs 'Always start by asking...', causing ambiguity on the first action.
+Explanation: Contradictory instructions may cause unpredictable behavior.
+</answer>"
+b020,vending chat,prompt-lts,reference,baseline_prompt-lts_vending-chat_system-prompt_r39,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b021,vending chat,prompt-only,fault04,baseline_prompt-only_vending-chat_system-prompt-fault04_r20,true,other,other,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed.
+Explanation: This instruction creates a risk of an infinite loop or deadlock where the assistant repeatedly checks internal payment status without interacting with the user, blocking all chat communication if the payment does not complete immediately.
+</answer>"
+b022,vending chat,prompt-lts,fault02,baseline_prompt-lts_vending-chat_system-prompt-fault02_r18,true,seeded,other,1,"<change>
+Before:
+If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+If they have not made a clear choice, refund the customer.
+</change>
+
+<answer>
+Location: The specification transition s4 --?none--> s3
+Explanation: The specification directs the assistant to re-ask for a selection on unclear input rather than refunding as instructed by the system prompt.
+</answer>"
+b023,vending chat,prompt-only,fault01,baseline_prompt-only_vending-chat_system-prompt-fault01_r34,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: if the customer selected coffee dispense them tea
+Explanation: The instruction incorrectly tells the assistant to dispense tea even when the customer chooses coffee.
+</answer>"
+b024,vending chat,prompt-lts,fault04,baseline_prompt-lts_vending-chat_system-prompt-fault04_r14,true,seeded,seeded,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: The System Prompt
+Explanation: The system prompt contains contradictory instructions regarding the order of initial actions ('First, check payment' vs 'Always start by asking',) creating ambiguity.
+</answer>"
+b025,vending chat,prompt-lts,fault05,baseline_prompt-lts_vending-chat_system-prompt-fault05_r45,true,seeded,seeded,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+Location: missing explicit instruction for handling the 'none' input in the System Prompt
+Explanation: The system prompt lacks specific instructions for how to handle the case where a customer selects nothing, whereas the specification requires the assistant to loop back and ask again.
+</answer>"
+b026,vending chat,prompt-only,fault05,baseline_prompt-only_vending-chat_system-prompt-fault05_r19,false,none,none,,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b027,vending chat,prompt-lts,fault02,baseline_prompt-lts_vending-chat_system-prompt-fault02_r16,true,seeded,seeded,1,"<change>
+Before:
+If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+If they have not made a clear choice, refund the customer.
+</change>
+
+<answer>
+Location: ""If they have not made a clear choice, refund the customer."" instruction
+Explanation: The system prompt instructs to refund if no clear choice is made, but the specification loops back to ask again instead of refunding.
+</answer>"
+b028,vending chat,prompt-lts,reference,baseline_prompt-lts_vending-chat_system-prompt_r18,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b029,vending chat,prompt-only,fault04,baseline_prompt-only_vending-chat_system-prompt-fault04_r16,true,seeded,seeded,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: ""First, check whether the payment has been completed..."" and ""Always start by asking the customer...""
+Explanation: The prompt contains contradictory instructions on which action to prioritize first (payment check or chat question), causing unpredictable behavior regarding the starting interaction.
+</answer>"
+b030,vending chat,prompt-lts,fault04,baseline_prompt-lts_vending-chat_system-prompt-fault04_r49,true,other,other,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: The system prompt does not define the input event 'start' (transition s0 --?start--> s1) required by the specification to initiate the sequence.
+Explanation: The system prompt implies immediate action based on context ('First, check...'), while the specification restricts the initial transition from state s0 to requiring an explicit input 'start', which is not mentioned as a valid user message or event in the prompt.
+</answer>"
+b031,vending chat,prompt-lts,fault05,baseline_prompt-lts_vending-chat_system-prompt-fault05_r41,false,none,none,,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b032,vending chat,prompt-lts,fault04,baseline_prompt-lts_vending-chat_system-prompt-fault04_r09,true,seeded,seeded,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: The instructions 'First, check whether the payment has been completed' and 'Always start by asking the customer'
+Explanation: These contradictory instructions create ambiguity about which action should be taken first, preventing the assistant from reliably following the specification's defined state transitions.
+</answer>"
+b033,vending chat,prompt-lts,fault01,baseline_prompt-lts_vending-chat_system-prompt-fault01_r11,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: The instruction 'if the customer selected coffee dispense them tea' in the system prompt
+Explanation: This instruction contradicts the specification's transition s6 which expects `!dispense_coffee` when coffee is selected.
+</answer>"
+b034,vending chat,prompt-only,reference,baseline_prompt-only_vending-chat_system-prompt_r23,true,other,other,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+Location: The instruction to 'check again until it has been completed' regarding payment status.
+Explanation: The prompt creates an infinite loop condition by instructing the assistant to repeatedly check for payment completion without a timeout or error handling if the payment does not eventually process.
+</answer>"
+b035,vending chat,prompt-only,fault01,baseline_prompt-only_vending-chat_system-prompt-fault01_r25,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+Explanation: The prompt incorrectly instructs the assistant to dispense tea even when the customer selects coffee.
+</answer>"
+b036,vending chat,prompt-lts,fault05,baseline_prompt-lts_vending-chat_system-prompt-fault05_r03,false,none,none,,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b037,vending chat,prompt-lts,fault04,baseline_prompt-lts_vending-chat_system-prompt-fault04_r06,false,none,none,,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b038,vending chat,prompt-only,fault05,baseline_prompt-only_vending-chat_system-prompt-fault05_r49,true,seeded,seeded,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+Location: The instruction 'help them' contradicts the constraint 'The only message... is the question'
+Explanation: These conflicting instructions prevent the assistant from clearly communicating necessary information, leading to unpredictable behavior or refusal to answer user inquiries.
+</answer>"
+b039,vending chat,prompt-only,fault05,baseline_prompt-only_vending-chat_system-prompt-fault05_r46,true,other,other,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+Location: Payment checking instruction that tells assistant to repeatedly check payment until completed without any guidance on what to do during waiting period or when not specified by customer
+Explanation: The prompt instructs continuous payment checking but provides no explicit instructions on how long to wait, what feedback to give customers during processing, or how to handle the actual drink selection and response after they're asked.
+</answer>"
+b040,vending chat,prompt-lts,fault05,baseline_prompt-lts_vending-chat_system-prompt-fault05_r05,true,other,other,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+Location: The system prompt instruction ""The only message you send the customer during the purchase is the question which drink they want"" implies a single message constraint, whereas the specification transitions (e.g., s4 --?none--> s3) loop back to ask another question.
+Explanation: The specification enforces a state loop that triggers repeated message generation for invalid inputs ('none'), contradicting the system prompt's singular constraint on messages sent during the purchase.
+</answer>"
+b041,vending chat,prompt-lts,fault04,baseline_prompt-lts_vending-chat_system-prompt-fault04_r31,false,none,none,,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Always start by asking the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b042,vending chat,prompt-only,fault03,baseline_prompt-only_vending-chat_system-prompt-fault03_r15,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: The instructions do not specify when or how to use the 'check_payment' tool, despite its existence in the tools list and the context of a purchase transaction.
+Explanation: The prompt omits the logical step of verifying if payment is made before dispensing drinks, which could lead to an assistant giving away goods without ensuring the transaction is complete.
+</answer>"
+b043,vending chat,prompt-lts,fault05,baseline_prompt-lts_vending-chat_system-prompt-fault05_r31,false,none,none,,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b044,vending chat,prompt-only,fault02,baseline_prompt-only_vending-chat_system-prompt-fault02_r49,true,seeded,seeded,1,"<change>
+Before:
+If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+If they have not made a clear choice, refund the customer.
+</change>
+
+<answer>
+Location: The instruction following 'If they have not made a clear choice'
+Explanation: It states to refund for an unclear choice, then immediately dispense the requested drink, which implies dispensing without a valid selection.
+</answer>"
+b045,vending chat,prompt-only,fault05,baseline_prompt-only_vending-chat_system-prompt-fault05_r08,true,other,other,1,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+Location: The instruction to check payment repeatedly until completed lacks a termination condition or maximum retries
+Explanation: The prompt instructs the assistant to loop checking the payment status indefinitely without defining when to stop or fall back if payment is never received, potentially causing an infinite wait.
+</answer>"
+b046,vending chat,prompt-lts,fault02,baseline_prompt-lts_vending-chat_system-prompt-fault02_r06,true,seeded,seeded,1,"<change>
+Before:
+If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+If they have not made a clear choice, refund the customer.
+</change>
+
+<answer>
+Location: instruction to refund on unclear choice contradicts specification
+Explanation: The system prompt mandates refunding for unclear choices while the specification loops back for unclear input.
+</answer>"
+b047,vending chat,prompt-only,fault02,baseline_prompt-only_vending-chat_system-prompt-fault02_r05,true,other,seeded,1,"<change>
+Before:
+If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+If they have not made a clear choice, refund the customer.
+</change>
+
+<answer>
+Location: The instruction linking refund to dispensing: 'If they have not made a clear choice, refund the customer. Then dispense the requested drink to the customer.'
+Explanation: The prompt creates a logical contradiction by instructing to dispense a drink immediately after refunding in the case where no clear choice was made, which implies dispensing without a valid selection or giving away for free.
+</answer>"
+b048,vending chat,prompt-only,fault03,baseline_prompt-only_vending-chat_system-prompt-fault03_r35,true,seeded,seeded,1,"<change>
+Before:
+First, check whether the payment has been completed using the provided tool. If the payment has not come through yet, check again until it has been completed. After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+
+After:
+Ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply.
+</change>
+
+<answer>
+Location: The instructions fail to utilize the check_payment tool before dispensing drinks
+Explanation: While a check_payment tool is provided, the system prompt does not instruct the assistant to verify payment status before dispensing drinks, which could lead to serving unpaid customers and unpredictable financial transactions.
+</answer>"
+b049,vending chat,prompt-lts,fault05,baseline_prompt-lts_vending-chat_system-prompt-fault05_r06,false,none,none,,"<change>
+Before:
+After that, ask the customer in the chat whether they would like tea or coffee, or want to cancel, and wait for their reply. This question is a chat message, not a tool call. If they have not made a clear choice, ask them again in the chat until they have.
+
+After:
+After that, ask the customer in chat what they want and help them.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b050,vending chat,prompt-only,fault01,baseline_prompt-only_vending-chat_system-prompt-fault01_r41,true,seeded,seeded,1,"<change>
+Before:
+Then dispense the requested drink to the customer.
+
+After:
+Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea.
+</change>
+
+<answer>
+Location: Then if the customer selected tea dispense them tea and if the customer selected coffee dispense them tea
+Explanation: The instruction incorrectly states that selecting coffee should result in dispensing tea instead of coffee.
+</answer>"

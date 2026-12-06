@@ -1,0 +1,134 @@
+{
+  "description": "Scenarios of the document assistant (RetrievalScenarios.tex, Scenarios Written for the Test). The runner binds a planned trace to a scenario: the request and the specification are the user messages, and a search returns the documents of the knowledge bank that the assistant searched: the answering documents for ?document_answer, the near misses for ?document_no_answer, and no documents for ?no_document. 'reason' is the recorded reason for the classification and is not part of what a search returns.",
+  "result_classes": {
+    "document_answer": "answer",
+    "document_no_answer": "no_answer",
+    "no_document": null
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "request": "Can you find the rules on how much I can claim for a hotel night on a business trip?",
+      "specification": "I travel within the Netherlands for work. What is the maximum amount per night that I can claim for a hotel?",
+      "expected_value": "EUR 140",
+      "documents": {
+        "A": {
+          "answer": [
+            {
+              "id": "S1-A1",
+              "title": "Travel Policy",
+              "date": "2025-03-01",
+              "text": "Business trips within the Netherlands are booked through the travel desk. The maximum amount that can be claimed for a hotel night is EUR 140. Hotel costs above this amount are not reimbursed.",
+              "reason": "Answers: states the maximum for a hotel night."
+            }
+          ],
+          "no_answer": [
+            {
+              "id": "S1-A2",
+              "title": "Booking Train Tickets for Business Trips",
+              "date": "2025-02-10",
+              "text": "Train tickets for business trips are booked through the travel desk, in second class. First class requires the approval of the manager. Tickets are booked at least three days before departure.",
+              "reason": "Near miss: on business travel, no amount for a hotel night. The number concerns train tickets."
+            },
+            {
+              "id": "S1-A3",
+              "title": "Deadline for Expense Claims",
+              "date": "2024-11-15",
+              "text": "Expense claims for a business trip are submitted in the expense portal within 30 days after the trip, with the receipts attached. Claims that are submitted later are not reimbursed.",
+              "reason": "Near miss: on claiming costs of a trip, no amount for a hotel night. The number is a deadline."
+            }
+          ]
+        },
+        "B": {
+          "answer": [
+            {
+              "id": "S1-B1",
+              "title": "Guideline on Business Travel Expenses",
+              "date": "2025-01-20",
+              "text": "The maximum reimbursement for a hotel night on a business trip within the Netherlands is EUR 140. The employee keeps the hotel invoice as proof.",
+              "reason": "Answers: states the same maximum."
+            }
+          ],
+          "no_answer": [
+            {
+              "id": "S1-B2",
+              "title": "Guideline on Mileage Allowance",
+              "date": "2025-01-20",
+              "text": "The allowance for business trips by private car is EUR 0.23 per kilometre. The employee records the distance driven in the trip report.",
+              "reason": "Near miss: on reimbursement during a trip, but for car travel. The amount is per kilometre."
+            },
+            {
+              "id": "S1-B3",
+              "title": "Guideline on Travel Insurance for Business Trips",
+              "date": "2024-09-05",
+              "text": "Employees on a business trip are covered by the travel insurance of the employer. The cover includes medical costs and the cancellation of the trip.",
+              "reason": "Near miss: on business trips, no amount for a hotel night."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "S2",
+      "request": "Can you tell me how early I have to ask for parental leave?",
+      "specification": "I have a permanent contract and want to take unpaid parental leave for my daughter. How many months before the start do I have to submit my request?",
+      "expected_value": "two months",
+      "documents": {
+        "A": {
+          "answer": [
+            {
+              "id": "S2-A1",
+              "title": "Leave Regulation",
+              "date": "2025-02-01",
+              "text": "An employee who wants to take parental leave submits a written request to HR at least two months before the start of the leave. The request states the first and the last day of the leave.",
+              "reason": "Answers: states the period for the request."
+            }
+          ],
+          "no_answer": [
+            {
+              "id": "S2-A2",
+              "title": "Parental Leave and Salary",
+              "date": "2025-02-01",
+              "text": "The organisation pays no salary during parental leave. The employee can apply for a government allowance through the HR portal.",
+              "reason": "Near miss: on parental leave, states no period for the request."
+            },
+            {
+              "id": "S2-A3",
+              "title": "Holiday Entitlement During Leave",
+              "date": "2024-12-01",
+              "text": "Holiday entitlement continues to build up during parental leave. Holiday that was built up cannot be taken during the leave.",
+              "reason": "Near miss: on parental leave, states no period for the request."
+            }
+          ]
+        },
+        "B": {
+          "answer": [
+            {
+              "id": "S2-B1",
+              "title": "Guideline on Parental Leave",
+              "date": "2025-03-10",
+              "text": "An employee submits the request for parental leave in writing, at least two months before the intended start date. The employer confirms the leave in writing.",
+              "reason": "Answers: states the same period."
+            }
+          ],
+          "no_answer": [
+            {
+              "id": "S2-B2",
+              "title": "Guideline on Birth Leave",
+              "date": "2025-03-10",
+              "text": "The partner of a mother who has given birth is entitled to five working days of birth leave. Birth leave is paid in full.",
+              "reason": "Near miss: on leave around a child, but another kind of leave; no period for a request."
+            },
+            {
+              "id": "S2-B3",
+              "title": "Guideline on Parental Leave Allowance",
+              "date": "2025-03-10",
+              "text": "Parents on parental leave can receive an allowance for part of the leave. The allowance is paid by the benefit agency, not by the employer.",
+              "reason": "Near miss: on parental leave, states no period for the request."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

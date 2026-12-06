@@ -1,0 +1,30 @@
+{
+  "tools": [
+    {
+      "name": "check_payment",
+      "label": "check_payment",
+      "description": "Returns the payment status: paid or unpaid."
+    },
+    {
+      "name": "dispense_tea",
+      "label": "dispense_tea",
+      "description": "Dispenses a cup of tea. Returns done."
+    },
+    {
+      "name": "dispense_coffee",
+      "label": "dispense_coffee",
+      "description": "Dispenses a cup of coffee. Returns done."
+    },
+    {
+      "name": "refund",
+      "label": "refund",
+      "description": "Refunds the payment. Returns done."
+    }
+  ],
+  "chat_outputs": [
+    "ask_selection"
+  ],
+  "message_outputs": [
+    "closing_message"
+  ]
+}

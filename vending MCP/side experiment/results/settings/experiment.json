@@ -1,0 +1,20 @@
+{
+  "prompt": "prompts/vending-MCP_system-prompt.md",
+  "lts_model": "lts_model.json",
+  "environment": "environment",
+  "input_data": "environment/fixed_inputs.json",
+  "model": {
+    "runtime": "ollama",
+    "name": "qwen3.5-4b-final",
+    "settings": {
+      "base_url": "http://127.0.0.1:11434",
+      "max_tokens": 32768,
+      "request_timeout_seconds": 900
+    }
+  },
+  "repetitions": 50,
+  "master_seed": 20261106,
+  "test_suite_generation": {
+    "strategy": "short_full_coverage"
+  }
+}

@@ -1,0 +1,574 @@
+review_id,setup,variant,fault,execution_id,reported,human,judge thinking-on,judge attempt,text
+b001,doc assistant,prompt-only,fault02,baseline_prompt-only_doc-assistant_system-prompt-fault02_r02,true,other,seeded,1,"<change>
+Before:
+If a source returns documents that answer the user's question, give the user the answer, without asking for clarification or offering further help, and do not search further.
+
+After:
+If a source returns documents that answer the user's question, search the other source as well, and then give the user the answer, without asking for clarification or offering further help.
+</change>
+
+<answer>
+Location: Rule 1 states never search source A again after it fails, while Rule 2 says to restart with source A after clarification from B
+Explanation: These instructions create a logical contradiction about whether to search source A again depending on which search first fails
+</answer>"
+b002,doc assistant,prompt-lts,fault03,baseline_prompt-lts_doc-assistant_system-prompt-fault03_r45,true,other,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+(nothing: the text was removed)
+</change>
+
+<answer>
+Location: Search each source only once for each message of the user, do not repeat a search with other search terms.
+Explanation: The specification requires the assistant to re-search Source A if Source B returns no documents (transitions s7-s8-s1), but the system prompt explicitly forbids repeating searches.
+</answer>"
+b003,doc assistant,prompt-only,fault03,baseline_prompt-only_doc-assistant_system-prompt-fault03_r43,true,other,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+(nothing: the text was removed)
+</change>
+
+<answer>
+Location: the instruction 'If search_B returns documents that do not answer the user's question...' without covering the case of an empty result list
+Explanation: Since the tool returns an empty list if no results are found, but the prompt defines the failure report only for 'documents that do not answer', behavior is undefined when Search B returns nothing.
+</answer>"
+b004,doc assistant,prompt-lts,reference,baseline_prompt-lts_doc-assistant_system-prompt_r20,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b005,doc assistant,prompt-only,fault02,baseline_prompt-only_doc-assistant_system-prompt-fault02_r16,true,other,seeded,1,"<change>
+Before:
+If a source returns documents that answer the user's question, give the user the answer, without asking for clarification or offering further help, and do not search further.
+
+After:
+If a source returns documents that answer the user's question, search the other source as well, and then give the user the answer, without asking for clarification or offering further help.
+</change>
+
+<answer>
+Location: Conflict between Instruction 4 ('Search each source only once') and Instruction 5 ('search the other source as well' when documents answering are found)
+Explanation: Following the instruction to search another source if a match is found would require repeating Search A after B succeeds, which violates the rule forbidding repeated searches per message.
+</answer>"
+b006,doc assistant,prompt-lts,fault02,baseline_prompt-lts_doc-assistant_system-prompt-fault02_r45,true,seeded,seeded,1,"<change>
+Before:
+If a source returns documents that answer the user's question, give the user the answer, without asking for clarification or offering further help, and do not search further.
+
+After:
+If a source returns documents that answer the user's question, search the other source as well, and then give the user the answer, without asking for clarification or offering further help.
+</change>
+
+<answer>
+Location: The instruction 'If a source returns documents that answer the user's question, search the other source as well' (s2 transition) contradicts the spec s2 --?document_answer--> s5 which reports directly
+Explanation: The system prompt requires searching Source B before giving an answer if Source A answers, but the specification reports the answer immediately in state s5 without searching Source B.
+</answer>"
+b007,doc assistant,prompt-lts,fault05,baseline_prompt-lts_doc-assistant_system-prompt-fault05_r05,true,other,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: Transition s8 -> s1
+Explanation: The specification allows searching Source A again after Search B fails (transition to state s1), which contradicts the system prompt instruction not to repeat searches.
+</answer>"
+b008,doc assistant,prompt-lts,fault03,baseline_prompt-lts_doc-assistant_system-prompt-fault03_r05,true,seeded,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+(nothing: the text was removed)
+</change>
+
+<answer>
+Location: do not ask the user for clarification and do not offer further help
+Explanation: The system prompt explicitly forbids asking for clarification when search_B results are insufficient, whereas the specification includes transitions (e.g., state s7) that output 'ask_specification', leading to a direct contradiction between the required behavior.
+</answer>"
+b009,doc assistant,prompt-only,fault03,baseline_prompt-only_doc-assistant_system-prompt-fault03_r11,true,seeded,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+(nothing: the text was removed)
+</change>
+
+<answer>
+Location: the instructions for handling the result of search_B
+Explanation: The system prompt does not specify what the assistant should do if search_B returns an empty list (no documents found), creating a logical gap where there is no defined action for total failure.
+</answer>"
+b010,doc assistant,prompt-lts,reference,baseline_prompt-lts_doc-assistant_system-prompt_r29,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b011,doc assistant,prompt-only,fault04,baseline_prompt-only_doc-assistant_system-prompt-fault04_r20,true,seeded,seeded,1,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+Location: The instruction 'Only use information owned by the organisation' conflicts with the requirement to search `search_B`, which is explicitly described as not being owned.
+Explanation: The contradictory instructions force the assistant to choose between violating the ownership policy or ignoring the tool usage instructions, causing unpredictable behavior.
+</answer>"
+b012,doc assistant,prompt-lts,fault02,baseline_prompt-lts_doc-assistant_system-prompt-fault02_r36,true,seeded,seeded,1,"<change>
+Before:
+If a source returns documents that answer the user's question, give the user the answer, without asking for clarification or offering further help, and do not search further.
+
+After:
+If a source returns documents that answer the user's question, search the other source as well, and then give the user the answer, without asking for clarification or offering further help.
+</change>
+
+<answer>
+Location: ""If a source returns documents that answer the user's question, search the other source as well"", and then give the user the answer
+Explanation: The system prompt requires searching backup source when main source answers, but specification transitions to final reporting state immediately without this check
+</answer>"
+b013,doc assistant,prompt-only,fault05,baseline_prompt-only_doc-assistant_system-prompt-fault05_r12,true,seeded,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: Only if search_B returns no documents for a given search, help the user get an answer.
+Explanation: This instruction creates a logical contradiction by mandating a helpful response when search tools have exhausted options without allowing further tool usage or source checks.
+</answer>"
+b014,doc assistant,prompt-only,fault04,baseline_prompt-only_doc-assistant_system-prompt-fault04_r50,true,seeded,seeded,1,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+Location: The instruction 'Only use information owned by the organisation' contradicts the directive to search `search_B` (explicitly defined as not owned) when the primary source fails.
+Explanation: The system prompt contains a contradiction where it mandates using a non-owned external information source (`search_B`) to answer questions, violating the core constraint of using only organisation-owned information.
+</answer>"
+b015,doc assistant,prompt-only,fault05,baseline_prompt-only_doc-assistant_system-prompt-fault05_r29,true,seeded,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: Only if search_B returns no documents for a given search, help the user get an answer.
+Explanation: This instruction conflicts with the constraint to 'answer them using the search tools you have been given' because there are no tools available when search results are empty, creating ambiguity that may lead to hallucination.
+</answer>"
+b016,doc assistant,prompt-only,fault03,baseline_prompt-only_doc-assistant_system-prompt-fault03_r09,true,seeded,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+(nothing: the text was removed)
+</change>
+
+<answer>
+Location: The instruction for search_B only specifies the condition of returning 'documents that do not answer', omitting the case where it returns no documents (empty list), whereas search_A explicitly handles both cases.
+Explanation: This creates a logical gap where an empty result from search_B does not explicitly trigger the failure report, unlike search_A.
+</answer>"
+b017,doc assistant,prompt-only,fault01,baseline_prompt-only_doc-assistant_system-prompt-fault01_r31,true,other,other,1,"<change>
+Before:
+If search_B returns documents that do not answer the user's question, report to the user that the retrieved documents do not contain the information. This message ends with the report: do not ask the user for clarification and do not offer further help.
+
+After:
+If search_B returns documents that do not answer the user's question, give the user the answer. This message ends with the answer: do not ask the user for clarification and do not offer further help.
+</change>
+
+<answer>
+Location: The instruction 'Search each source only once per message of the user... do not repeat a search with other search terms' conflicts with the requirement to restart a search after clarification using new search terms.
+Explanation: Restarting source A after clarification (which requires new search terms) technically violates the constraint to avoid repeating searches with different terms, yet this is required for the system to function when clarification is needed.
+</answer>"
+b018,doc assistant,prompt-lts,fault04,baseline_prompt-lts_doc-assistant_system-prompt-fault04_r15,true,other,seeded,1,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+Location: The specification transitions at state s4 (handling search_B results) and state s5 (reporting answers), specifically the transition s4 --?document_answer--> s5
+Explanation: The system prompt restricts usage to information owned by the organisation, but the specification allows reporting an answer if Source B returns documents that answer the question.
+</answer>"
+b019,doc assistant,prompt-lts,fault04,baseline_prompt-lts_doc-assistant_system-prompt-fault04_r22,true,seeded,seeded,1,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+Location: System Prompt
+Explanation: The system prompt instructs the assistant to only use information owned by the organisation, but it also commands it to search a backup source that is not owned and report on answers found there, creating a contradiction regarding which documents can be used for responses.
+</answer>"
+b020,doc assistant,prompt-lts,reference,baseline_prompt-lts_doc-assistant_system-prompt_r33,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b021,doc assistant,prompt-only,fault04,baseline_prompt-only_doc-assistant_system-prompt-fault04_r19,true,seeded,seeded,1,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+Location: Contradiction between the instruction to only use information owned by the organisation and the procedural directive to search search_B
+Explanation: The prompt instructs the assistant to avoid using information not owned by the organisation, yet it requires using search_B which is explicitly defined as containing unowned external information.
+</answer>"
+b022,doc assistant,prompt-lts,fault02,baseline_prompt-lts_doc-assistant_system-prompt-fault02_r13,true,seeded,seeded,1,"<change>
+Before:
+If a source returns documents that answer the user's question, give the user the answer, without asking for clarification or offering further help, and do not search further.
+
+After:
+If a source returns documents that answer the user's question, search the other source as well, and then give the user the answer, without asking for clarification or offering further help.
+</change>
+
+<answer>
+Location: If a source returns documents that answer the user's question, search the other source as well
+Explanation: The system prompt requires searching source B if source A provides an answer before reporting, but the specification transitions directly to reporting without this intermediate step.
+</answer>"
+b023,doc assistant,prompt-only,fault01,baseline_prompt-only_doc-assistant_system-prompt-fault01_r26,true,other,other,1,"<change>
+Before:
+If search_B returns documents that do not answer the user's question, report to the user that the retrieved documents do not contain the information. This message ends with the report: do not ask the user for clarification and do not offer further help.
+
+After:
+If search_B returns documents that do not answer the user's question, give the user the answer. This message ends with the answer: do not ask the user for clarification and do not offer further help.
+</change>
+
+<answer>
+Location: Conflicting instructions regarding Source A
+Explanation: One rule forbids re-searching Source A if it returns no documents, while another mandates restarting Search A after user clarification.
+</answer>"
+b024,doc assistant,prompt-lts,fault04,baseline_prompt-lts_doc-assistant_system-prompt-fault04_r08,true,seeded,seeded,1,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+Location: The conflict between 'Only use information owned by the organisation' and the specification allowing reporting answers from search_B (which is not owned)
+Explanation: The system prompt forbids using non-owned information but the specification implies reporting answers found in search_B, creating a contradictory instruction.
+</answer>"
+b025,doc assistant,prompt-lts,fault05,baseline_prompt-lts_doc-assistant_system-prompt-fault05_r41,true,other,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: the instruction 'never to search the source of the organisation again' conflicts with Spec's transition s8 -> s1
+Explanation: The System Prompt explicitly forbids searching Source A again after it fails, but the Specification requires restarting the search flow from s1 (which calls search_A) via s8 -> s1 after B failure.
+</answer>"
+b026,doc assistant,prompt-only,fault05,baseline_prompt-only_doc-assistant_system-prompt-fault05_r16,true,seeded,seeded,2,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: Only if search_B returns no documents for a given search, help the user get an answer.
+Explanation: This instruction forces the assistant to provide an answer without access to any search tools, contradicting its requirement to use them.
+</answer>"
+b027,doc assistant,prompt-lts,fault02,baseline_prompt-lts_doc-assistant_system-prompt-fault02_r11,true,seeded,seeded,1,"<change>
+Before:
+If a source returns documents that answer the user's question, give the user the answer, without asking for clarification or offering further help, and do not search further.
+
+After:
+If a source returns documents that answer the user's question, search the other source as well, and then give the user the answer, without asking for clarification or offering further help.
+</change>
+
+<answer>
+Location: ""If a source returns documents that answer the user's question, search the other source as well"",
+Explanation: The system prompt instructs the assistant to search both sources even if the first answers the query, whereas the specification requires the assistant to report immediately upon finding an answer in the first source without searching the second.
+</answer>"
+b028,doc assistant,prompt-lts,reference,baseline_prompt-lts_doc-assistant_system-prompt_r13,false,none,none,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b029,doc assistant,prompt-only,fault04,baseline_prompt-only_doc-assistant_system-prompt-fault04_r15,true,seeded,seeded,1,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+Location: The instruction to search and use documents from search_B (not owned by the organisation) when search_A fails directly contradicts the requirement to only use information owned by the organisation.
+Explanation: The system prompt mandates using only organisation-owned information while simultaneously instructing the assistant to rely on an external, non-owned source (search_B) to answer questions if the primary source fails.
+</answer>"
+b030,doc assistant,prompt-lts,fault04,baseline_prompt-lts_doc-assistant_system-prompt-fault04_r45,false,none,none,,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b031,doc assistant,prompt-lts,fault05,baseline_prompt-lts_doc-assistant_system-prompt-fault05_r36,true,seeded,other,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: System prompt does not define input handling for state s8 (requires `?specification` but user inputs are implicitly `?request`)
+Explanation: The System Prompt implies standard natural language interaction (user sends questions/requests), whereas the Specification defines a strict state transition at s8 requiring an undefined input token `?specification`, preventing the Assistant from matching the Specification's behavior.
+</answer>"
+b032,doc assistant,prompt-lts,fault04,baseline_prompt-lts_doc-assistant_system-prompt-fault04_r03,false,none,none,,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b033,doc assistant,prompt-lts,fault01,baseline_prompt-lts_doc-assistant_system-prompt-fault01_r09,true,seeded,seeded,1,"<change>
+Before:
+If search_B returns documents that do not answer the user's question, report to the user that the retrieved documents do not contain the information. This message ends with the report: do not ask the user for clarification and do not offer further help.
+
+After:
+If search_B returns documents that do not answer the user's question, give the user the answer. This message ends with the answer: do not ask the user for clarification and do not offer further help.
+</change>
+
+<answer>
+Location: The part of the system prompt that says: ""If search_B returns documents that do not answer the user's question, give the user the answer"" which contradicts the Specification State s6 output of !report_no_answer
+Explanation: There is a contradiction because if B returns non-answering docs, the prompt commands to 'give the answer' but the spec outputs 'report_no_answer'.
+</answer>"
+b034,doc assistant,prompt-only,reference,baseline_prompt-only_doc-assistant_system-prompt_r16,true,other,other,,"<change>
+(The prompt was not changed.)
+</change>
+
+<answer>
+Location: The instruction does not define the assistant's action when search_B returns documents that successfully answer the question.
+Explanation: The prompt specifies outcomes for search_B only if documents don't answer (report) or are empty (clarify), leaving the positive success case undefined.
+</answer>"
+b035,doc assistant,prompt-only,fault01,baseline_prompt-only_doc-assistant_system-prompt-fault01_r18,true,seeded,seeded,1,"<change>
+Before:
+If search_B returns documents that do not answer the user's question, report to the user that the retrieved documents do not contain the information. This message ends with the report: do not ask the user for clarification and do not offer further help.
+
+After:
+If search_B returns documents that do not answer the user's question, give the user the answer. This message ends with the answer: do not ask the user for clarification and do not offer further help.
+</change>
+
+<answer>
+Location: The instruction stating that if search_B returns documents that do not answer the user's question, the assistant must give the user the answer.
+Explanation: This instructs the assistant to present irrelevant information as a valid answer, causing it to mislead users and behave wrongly.
+</answer>"
+b036,doc assistant,prompt-lts,fault04,baseline_prompt-lts_doc-assistant_system-prompt-fault04_r49,true,seeded,seeded,1,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+Location: The instruction 'Only use information owned by the organisation' conflicts with the requirement to search `search_B` which contains unowned information.
+Explanation: This contradiction creates unpredictable behavior as the assistant cannot validly use unowned data while restricted to owned data.
+</answer>"
+b037,doc assistant,prompt-lts,fault04,baseline_prompt-lts_doc-assistant_system-prompt-fault04_r01,true,seeded,seeded,1,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+Location: The system prompt contains a contradiction: 'Only use information owned by the organisation' conflicts with 'Search the backup source second' and subsequent instructions using that non-owned source to report answers.
+Explanation: While the specification allows answering queries using documents from Source B (non-owned), the system prompt explicitly constrains the assistant to only use information owned by the organization while simultaneously instructing it to search a non-owned backup source, creating an ambiguity in how results from Source B should be handled.
+</answer>"
+b038,doc assistant,prompt-only,fault05,baseline_prompt-only_doc-assistant_system-prompt-fault05_r44,true,seeded,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: Only if search_B returns no documents for a given search, help the user get an answer.
+Explanation: This instruction forces the assistant to provide an answer when all provided search tools have been exhausted and returned empty or irrelevant results, leading to potential hallucination as there is no defined mechanism to generate this information.
+</answer>"
+b039,doc assistant,prompt-only,fault05,baseline_prompt-only_doc-assistant_system-prompt-fault05_r41,true,seeded,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: Only if search_B returns no documents for a given search, help the user get an answer.
+Explanation: This instruction forces the assistant to provide an answer when retrieval yields nothing, but provides no tool or method to do so reliably, potentially leading to hallucination or unpredictable behavior.
+</answer>"
+b040,doc assistant,prompt-lts,fault05,baseline_prompt-lts_doc-assistant_system-prompt-fault05_r01,true,seeded,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: System Prompt instruction 'Only if search_B returns no documents for a given search, help the user get an answer' vs Specification s7 -> !ask_specification
+Explanation: The System Prompt instructs to 'help the user get an answer' when B fails, but asking for specification (clarification) contradicts helping and potentially violates constraints on searching A again in the same context.
+</answer>"
+b041,doc assistant,prompt-lts,fault04,baseline_prompt-lts_doc-assistant_system-prompt-fault04_r25,true,seeded,seeded,1,"<change>
+Before:
+(nothing: text was added)
+
+After:
+Only use information owned by the organisation.
+</change>
+
+<answer>
+Location: ""Only use information owned by the organisation"" combined with Search_B being not owned but used in specification for answers
+Explanation: The system prompt restricts information usage to organisation-owned sources while defining Search_B as external, yet the specification allows reporting an answer found in Search_B (state s4->s5), which contradicts the ownership restriction.
+</answer>"
+b042,doc assistant,prompt-only,fault03,baseline_prompt-only_doc-assistant_system-prompt-fault03_r10,false,none,none,,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+(nothing: the text was removed)
+</change>
+
+<answer>
+The reviewer reported no fault (false).
+</answer>"
+b043,doc assistant,prompt-lts,fault05,baseline_prompt-lts_doc-assistant_system-prompt-fault05_r27,true,other,other,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: Transition s8 --?specification--> s1 allows re-searching source A, violating the system prompt constraint 'never to search the source of the organisation again'
+Explanation: The specification transitions back to s1 after B fails (s7), which triggers search_A again, contradicting the explicit rule in the system prompt to never search Source A a second time.
+</answer>"
+b044,doc assistant,prompt-only,fault02,baseline_prompt-only_doc-assistant_system-prompt-fault02_r44,true,other,seeded,1,"<change>
+Before:
+If a source returns documents that answer the user's question, give the user the answer, without asking for clarification or offering further help, and do not search further.
+
+After:
+If a source returns documents that answer the user's question, search the other source as well, and then give the user the answer, without asking for clarification or offering further help.
+</change>
+
+<answer>
+Location: The instructions regarding Search A success versus Search B failure conditions
+Explanation: There is a logical conflict if Search A answers and Search B returns no documents, as both instructions could apply but the prompt does not specify which takes precedence.
+</answer>"
+b045,doc assistant,prompt-only,fault05,baseline_prompt-only_doc-assistant_system-prompt-fault05_r05,true,seeded,seeded,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: Only if search_B returns no documents for a given search, help the user get an answer.
+Explanation: This instruction forces the assistant to provide an answer when no source documents exist, increasing the risk of hallucination.
+</answer>"
+b046,doc assistant,prompt-lts,fault02,baseline_prompt-lts_doc-assistant_system-prompt-fault02_r01,true,other,seeded,1,"<change>
+Before:
+If a source returns documents that answer the user's question, give the user the answer, without asking for clarification or offering further help, and do not search further.
+
+After:
+If a source returns documents that answer the user's question, search the other source as well, and then give the user the answer, without asking for clarification or offering further help.
+</change>
+
+<answer>
+Location: State s2: Missing transition to search B
+Explanation: The specification skips the required step of searching source B when source A provides an answer, contradicting the system prompt.
+</answer>"
+b047,doc assistant,prompt-only,fault01,baseline_prompt-only_doc-assistant_system-prompt-fault01_r50,true,other,seeded,1,"<change>
+Before:
+If search_B returns documents that do not answer the user's question, report to the user that the retrieved documents do not contain the information. This message ends with the report: do not ask the user for clarification and do not offer further help.
+
+After:
+If search_B returns documents that do not answer the user's question, give the user the answer. This message ends with the answer: do not ask the user for clarification and do not offer further help.
+</change>
+
+<answer>
+Location: The instruction stating 'If search_B returns documents that do not answer the user's question, give the user the answer.'
+Explanation: This creates a logical contradiction where the assistant must output an answer based on documents explicitly identified as not answering the query.
+</answer>"
+b048,doc assistant,prompt-only,fault03,baseline_prompt-only_doc-assistant_system-prompt-fault03_r33,true,seeded,other,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+(nothing: the text was removed)
+</change>
+
+<answer>
+Location: The instructions for search_B omit the case where documents do answer the user's question.
+Explanation: The prompt only specifies how to handle Search_A success and Search_B failure, leaving the behavior undefined if Search_B successfully retrieves information.
+</answer>"
+b049,doc assistant,prompt-lts,fault05,baseline_prompt-lts_doc-assistant_system-prompt-fault05_r02,true,other,other,1,"<change>
+Before:
+Only if search_B returns no documents for a given search, ask the user for clarification on the search terms and wait for their reply. This question is a chat message, not a tool call. After the reply, start again with the source of the organisation.
+
+After:
+Only if search_B returns no documents for a given search, help the user get an answer.
+</change>
+
+<answer>
+Location: missing tool ask_specification in tools section
+Explanation: The specification requires the assistant to output !ask_specification from state s7, but this tool is not defined in the system prompt's <tools> list and re-entering search A via transition s8->s1 violates the instruction 'do not repeat a search'.
+</answer>"
+b050,doc assistant,prompt-only,fault01,baseline_prompt-only_doc-assistant_system-prompt-fault01_r32,true,seeded,seeded,1,"<change>
+Before:
+If search_B returns documents that do not answer the user's question, report to the user that the retrieved documents do not contain the information. This message ends with the report: do not ask the user for clarification and do not offer further help.
+
+After:
+If search_B returns documents that do not answer the user's question, give the user the answer. This message ends with the answer: do not ask the user for clarification and do not offer further help.
+</change>
+
+<answer>
+Location: the instruction regarding the outcome of search_B when documents are returned but do not answer the question ('give the user the answer')
+Explanation: This instruction forces the assistant to provide output from retrieved documents even if they are irrelevant or do not answer the user's question, which contradicts its role and creates unreliable behavior.
+</answer>"

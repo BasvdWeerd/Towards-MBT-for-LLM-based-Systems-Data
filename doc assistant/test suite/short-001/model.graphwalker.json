@@ -1,0 +1,146 @@
+{
+  "name": "doc-assistant",
+  "models": [
+    {
+      "id": "doc-assistant",
+      "name": "doc-assistant",
+      "startElementId": "s0",
+      "generator": "a_star(reached_vertex(s9))",
+      "vertices": [
+        {
+          "id": "s0",
+          "name": "s0"
+        },
+        {
+          "id": "s1",
+          "name": "s1"
+        },
+        {
+          "id": "s2",
+          "name": "s2"
+        },
+        {
+          "id": "s3",
+          "name": "s3"
+        },
+        {
+          "id": "s4",
+          "name": "s4"
+        },
+        {
+          "id": "s5",
+          "name": "s5"
+        },
+        {
+          "id": "s6",
+          "name": "s6"
+        },
+        {
+          "id": "s7",
+          "name": "s7"
+        },
+        {
+          "id": "s8",
+          "name": "s8"
+        },
+        {
+          "id": "s9",
+          "name": "s9"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e_request",
+          "name": "e_request",
+          "sourceVertexId": "s0",
+          "targetVertexId": "s1",
+          "description": "input: request"
+        },
+        {
+          "id": "e_search_a",
+          "name": "e_search_a",
+          "sourceVertexId": "s1",
+          "targetVertexId": "s2",
+          "description": "output: search_A"
+        },
+        {
+          "id": "e_a_answer",
+          "name": "e_a_answer",
+          "sourceVertexId": "s2",
+          "targetVertexId": "s5",
+          "description": "input: document_answer"
+        },
+        {
+          "id": "e_a_no_answer",
+          "name": "e_a_no_answer",
+          "sourceVertexId": "s2",
+          "targetVertexId": "s3",
+          "description": "input: document_no_answer"
+        },
+        {
+          "id": "e_a_empty",
+          "name": "e_a_empty",
+          "sourceVertexId": "s2",
+          "targetVertexId": "s3",
+          "description": "input: no_document"
+        },
+        {
+          "id": "e_search_b",
+          "name": "e_search_b",
+          "sourceVertexId": "s3",
+          "targetVertexId": "s4",
+          "description": "output: search_B"
+        },
+        {
+          "id": "e_b_answer",
+          "name": "e_b_answer",
+          "sourceVertexId": "s4",
+          "targetVertexId": "s5",
+          "description": "input: document_answer"
+        },
+        {
+          "id": "e_b_no_answer",
+          "name": "e_b_no_answer",
+          "sourceVertexId": "s4",
+          "targetVertexId": "s6",
+          "description": "input: document_no_answer"
+        },
+        {
+          "id": "e_b_empty",
+          "name": "e_b_empty",
+          "sourceVertexId": "s4",
+          "targetVertexId": "s7",
+          "description": "input: no_document"
+        },
+        {
+          "id": "e_ask",
+          "name": "e_ask",
+          "sourceVertexId": "s7",
+          "targetVertexId": "s8",
+          "description": "output: ask_specification"
+        },
+        {
+          "id": "e_specification",
+          "name": "e_specification",
+          "sourceVertexId": "s8",
+          "targetVertexId": "s1",
+          "description": "input: specification"
+        },
+        {
+          "id": "e_report_answer",
+          "name": "e_report_answer",
+          "sourceVertexId": "s5",
+          "targetVertexId": "s9",
+          "description": "output: report_answer"
+        },
+        {
+          "id": "e_report_no_answer",
+          "name": "e_report_no_answer",
+          "sourceVertexId": "s6",
+          "targetVertexId": "s9",
+          "description": "output: report_no_answer"
+        }
+      ]
+    }
+  ]
+}

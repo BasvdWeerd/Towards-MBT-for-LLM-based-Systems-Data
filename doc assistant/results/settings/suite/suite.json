@@ -1,0 +1,58 @@
+{
+  "suite_id": "short-001",
+  "model_id": "doc-assistant",
+  "source_model": "doc assistant\\lts_model.json",
+  "source_model_sha256": "ec6b8b785be7c288536fbf5f82dbb7e4a578fa2bdec339edb23fd5a046f99ee7",
+  "model_snapshot": "model.lts.json",
+  "model_snapshot_sha256": "ec6b8b785be7c288536fbf5f82dbb7e4a578fa2bdec339edb23fd5a046f99ee7",
+  "graphwalker_model": "model.graphwalker.json",
+  "graphwalker_model_sha256": "958a18264bac84de26287974b9911b6e053de783640434a8861e79e82a5239af",
+  "graphwalker_version": "org.graphwalker version: 4.3.3-1c28d9c\n\norg.graphwalker is open source software licensed under MIT license\nThe software (and it's source) can be downloaded from http://graphwalker.org\nFor a complete list of this package software dependencies, see http://graphwalker.org/archive/site/graphwalker-cli/dependencies.html",
+  "graphwalker_jar_sha256": "8300b4ad7faf2ad2c0acde9ec0a6ffbbafe59ce51d05b5e00e971272c9364317",
+  "strategy": "short_full_coverage",
+  "coverage_target": 1.0,
+  "completion_states": [
+    "s9"
+  ],
+  "timeout_seconds": 30,
+  "target_transitions": [
+    "e_request",
+    "e_a_no_answer",
+    "e_a_empty",
+    "e_b_no_answer",
+    "e_b_empty"
+  ],
+  "traces": [
+    "traces/trace-001.json",
+    "traces/trace-002.json",
+    "traces/trace-003.json",
+    "traces/trace-004.json",
+    "traces/trace-005.json"
+  ],
+  "trace_count": 5,
+  "planned_transition_count": 32,
+  "trace_transition_counts": [
+    4,
+    6,
+    6,
+    6,
+    10
+  ],
+  "covered_transitions": [
+    "e_a_answer",
+    "e_a_empty",
+    "e_a_no_answer",
+    "e_ask",
+    "e_b_answer",
+    "e_b_empty",
+    "e_b_no_answer",
+    "e_report_answer",
+    "e_report_no_answer",
+    "e_request",
+    "e_search_a",
+    "e_search_b",
+    "e_specification"
+  ],
+  "uncovered_transitions": [],
+  "transition_coverage": 1.0
+}

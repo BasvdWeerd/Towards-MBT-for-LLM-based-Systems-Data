@@ -1,0 +1,50 @@
+{
+  "suite_id": "short-001",
+  "trace_id": "trace-001",
+  "target_transition": "e_request",
+  "initial": "s0",
+  "completion_state": "s9",
+  "transition_count": 4,
+  "shortest_transition_count": 4,
+  "generator": "a_star(reached_edge(e_request)) a_star(reached_vertex(s9))",
+  "steps": [
+    {
+      "id": "e_request",
+      "source": "s0",
+      "target": "s1",
+      "direction": "input",
+      "label": "request"
+    },
+    {
+      "id": "e_search_a",
+      "source": "s1",
+      "target": "s2",
+      "direction": "output",
+      "label": "search_A"
+    },
+    {
+      "id": "e_a_answer",
+      "source": "s2",
+      "target": "s5",
+      "direction": "input",
+      "label": "document_answer"
+    },
+    {
+      "id": "e_report_answer",
+      "source": "s5",
+      "target": "s9",
+      "direction": "output",
+      "label": "report_answer"
+    }
+  ],
+  "graphwalker_command": [
+    ".tools/java/jdk-17.0.20.1+1-jre/bin/java.exe",
+    "-jar",
+    ".tools\\graphwalker-cli-4.3.3.jar",
+    "offline",
+    "--model",
+    "doc assistant\\test suite\\short-001\\model.graphwalker.json",
+    "a_star(reached_edge(e_request)) a_star(reached_vertex(s9))"
+  ],
+  "raw_output": "graphwalker/trace-001.jsonl"
+}

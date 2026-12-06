@@ -1,0 +1,18 @@
+# LLM under test for the final data collection.
+# Base: qwen3.5:4b (Qwen3.5-4B), Q4_K_M, content hash d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04
+# Sampling: the Qwen3.5-4B model card's recommended settings for thinking mode, general tasks
+# (https://huggingface.co/Qwen/Qwen3.5-4B, Best Practices): temperature 1.0, top_p 0.95, top_k 20,
+# min_p 0.0, presence_penalty 1.5, repetition_penalty 1.0. Thinking is on, which is the model's default.
+# Context: 65536 tokens. The card advises at least 128K; that does not fit in the 8 GB of GPU memory
+# of the test laptop (measured: 131072 needs 8.9 GB and runs partly on the CPU, 65536 needs 5.2 GB and
+# runs fully on the GPU). 65536 leaves room for the card's recommended output length of 32768 tokens
+# and the prompt and history. This is the only deviation from the card's recommendations.
+# Create with: ollama create qwen3.5-4b-final -f "final data collection and settings/settings/qwen3.5-4b-final.Modelfile"
+FROM qwen3.5:4b
+PARAMETER num_ctx 65536
+PARAMETER temperature 1.0
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER min_p 0
+PARAMETER presence_penalty 1.5
+PARAMETER repeat_penalty 1

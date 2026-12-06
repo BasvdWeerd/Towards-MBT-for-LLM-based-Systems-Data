@@ -1,0 +1,85 @@
+{
+  "suite_id": "short-002",
+  "trace_id": "trace-003",
+  "target_transition": "e_none",
+  "initial": "s0",
+  "completion_state": "s9",
+  "transition_count": 9,
+  "shortest_transition_count": 9,
+  "generator": "a_star(reached_edge(e_none)) a_star(reached_vertex(s9))",
+  "steps": [
+    {
+      "id": "e_start",
+      "source": "s0",
+      "target": "s1",
+      "direction": "input",
+      "label": "start"
+    },
+    {
+      "id": "e_check_payment",
+      "source": "s1",
+      "target": "s2",
+      "direction": "output",
+      "label": "check_payment"
+    },
+    {
+      "id": "e_paid",
+      "source": "s2",
+      "target": "s3",
+      "direction": "input",
+      "label": "paid"
+    },
+    {
+      "id": "e_select",
+      "source": "s3",
+      "target": "s4",
+      "direction": "output",
+      "label": "read_selection"
+    },
+    {
+      "id": "e_none",
+      "source": "s4",
+      "target": "s3",
+      "direction": "input",
+      "label": "none"
+    },
+    {
+      "id": "e_select",
+      "source": "s3",
+      "target": "s4",
+      "direction": "output",
+      "label": "read_selection"
+    },
+    {
+      "id": "e_tea",
+      "source": "s4",
+      "target": "s5",
+      "direction": "input",
+      "label": "tea"
+    },
+    {
+      "id": "e_dispense_tea",
+      "source": "s5",
+      "target": "s8",
+      "direction": "output",
+      "label": "dispense_tea"
+    },
+    {
+      "id": "e_closing",
+      "source": "s8",
+      "target": "s9",
+      "direction": "output",
+      "label": "closing_message"
+    }
+  ],
+  "graphwalker_command": [
+    "../vending-mbt-local/.tools/java/jdk-17.0.20.1+1-jre/bin/java.exe",
+    "-jar",
+    ".tools\\graphwalker-cli-4.3.3.jar",
+    "offline",
+    "--model",
+    "vending MCP\\test suite\\short-002\\model.graphwalker.json",
+    "a_star(reached_edge(e_none)) a_star(reached_vertex(s9))"
+  ],
+  "raw_output": "graphwalker/trace-003.jsonl"
+}
