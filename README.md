@@ -6,6 +6,8 @@ test suites, model settings, recorded traces, and the labels of the Judge LLM an
 Three systems: `vending MCP/`, `vending chat/` and `doc assistant/`. Each has a reference prompt and five faulty
 prompts, `fault01` to `fault05`.
 
+Licensed under [CC BY 4.0](LICENSE).
+
 ## Layout
 
 ```
